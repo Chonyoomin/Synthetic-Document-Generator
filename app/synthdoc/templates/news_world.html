@@ -1,0 +1,3 @@
+{% extends 'news_base.html' %}{% import 'news_parts.html' as p %}{% block page %}
+<header class="world-masthead"><div class="word-blocks" aria-hidden="true">{% for letter in article.publisher_initials %}<span>{{ letter }}</span>{% endfor %}</div><strong data-required="publisher">{{ article.publisher }}</strong>{{ p.nav() }}</header><div class="world-section"><strong>NEWS</strong><span>Stories and perspectives</span></div>
+<main class="world-grid"><article>{{ p.heading(article) }}{{ p.body(article) }}</article><aside>{{ p.related(article,'More on this story') }}</aside></main>{% endblock %}

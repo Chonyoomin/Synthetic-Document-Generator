@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+<meta charset="utf-8">
+{% if marker and (presentation_policy_version | default(1)) != 2 %}
+<meta name="author" content="Synthetic Document System">
+<meta name="description" content="Fictional synthetic document for external model training">
+{% endif %}
+<title>{{ content.title }}</title>
+<style>{{ stylesheet | safe }}</style>
+</head>
+<body>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<div class="marker">SYNTHETIC FICTIONAL DOCUMENT</div>{% endif %}
+<h1>{{ content.title }}</h1>
+{% block body %}{% endblock %}
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<div class="reference">Document {{ document.document_id }} / Version {{ document.version }}</div>{% endif %}
+</body>
+</html>

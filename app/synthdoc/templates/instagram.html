@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="platform-instagram theme-{{ theme }}">
+<div class="instagram-shell">
+<div class="instagram-status">{{ phone_clock if time_context else '9:41' }} <span>▂▄▆ ◕ ▰</span></div>
+<header class="instagram-appbar"><strong>Instagram</strong><span>♡ &nbsp;☰</span></header>
+<main class="instagram-main">
+<div class="instagram-account"><span class="instagram-avatar">{{ presentation.author[:1] | upper }}</span><div><strong>{{ presentation.handle | replace('@', '') }}</strong><small>{{ presentation.context }}</small></div><span class="instagram-menu">⋯</span></div>
+<article class="instagram-post"><h1>{{ content.title }}</h1>{% for paragraph in content.get('paragraphs', []) %}<p>{{ paragraph }}</p>{% endfor %}{% for field in content.get('fields', []) if not (field.get('label', '') | lower in ['context', 'community', 'channel'] and field.get('value', '') == presentation.context) %}<div class="instagram-detail"><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></div>{% endfor %}</article>
+<div class="instagram-actions"><span>♡ &nbsp;▢ &nbsp;↗</span><span>▯</span></div>
+<div class="instagram-engagement">{{ presentation.likes }} likes</div>
+<div class="instagram-caption"><b>{{ presentation.handle | replace('@', '') }}</b> &nbsp;{{ content.title }}</div>
+<div class="instagram-time">{{ presentation.time }}</div>
+<section class="instagram-comments"><div class="instagram-comment-heading">View all {{ presentation.comments }} comments</div>
+{% for item in presentation.thread %}<article class="instagram-comment depth-{{ item.depth if item.depth < 4 else 4 }}"><span class="instagram-mini-avatar">{{ item.sender[:1] | upper }}</span><div><p><b>{{ item.handle | replace('@', '') }}</b> {{ item.text }}</p><small>{{ item.time }} &nbsp; {{ item.likes }} likes &nbsp; Reply</small></div><span class="instagram-heart">♡</span></article>{% endfor %}
+</section>
+</main>
+<nav class="instagram-nav"><span>⌂</span><span>⌕</span><span>⊞</span><span>♡</span><span>◯</span></nav>
+</div>
+</body>
+</html>

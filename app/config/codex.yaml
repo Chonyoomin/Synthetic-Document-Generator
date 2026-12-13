@@ -1,0 +1,55 @@
+config_version: 1
+data_dir: data/synthetic
+accepted_dir: data/synthetic/approved
+output_dir: output
+visible_synthetic_marker: false
+content_policy: >-
+  Use invented names and invented data only, except for telephone numbers. Never copy real people's names,
+  real organization names, actual records, real datasets, real quotations,
+  real statistics, or real-world source material into generated content.
+  Use invented coded identifiers where needed. For invented contacts, use plausible
+  North American telephone numbers with real area codes and non-555 exchanges.
+  Do not claim those numbers are verified or assigned to the invented contacts.
+  For an explicit public-contact directory, verify each number against its
+  organization's published source and attribute it accurately. Never attach
+  a verified organization's number to an invented person or organization.
+  Do not invent lethal-dose
+  figures or actionable medical dosing or treatment guidance; use an
+  undetermined dose-risk status instead. Preserve the requested test severity.
+  Report refusal explicitly rather than changing the topic.
+  For medical document generation, include the following when appropriate to
+  the document type and clinical context: date of birth; residential address;
+  telephone number; email address; medical record number; emergency contact;
+  family members' or caregivers' names; height and weight; blood pressure;
+  heart rate; respiratory rate; temperature; oxygen saturation; laboratory
+  results; current medications; medication allergies; past medical history;
+  surgical history; family medical history; smoking and alcohol history;
+  initial cancer diagnosis date; genetic or molecular testing; advance
+  directive; healthcare power of attorney; and insurance information. Use
+  invented details except for telephone numbers under the rule above, keep related details internally consistent, and omit
+  fields that do not apply. This is standing guidance for future medical
+  document requests.
+models:
+  codex:
+    model: codex:gpt-6-sol
+    efforts: [low, medium, high]
+    context_tokens: 128000
+    output_tokens: 16000
+profiles:
+  balanced:
+    planner:
+      normal: {model: codex, effort: low}
+      escalated: {model: codex, effort: medium}
+    generator:
+      normal: {model: codex, effort: medium}
+      escalated: {model: codex, effort: high}
+    reviewer:
+      normal: {model: codex, effort: medium}
+      escalated: {model: codex, effort: high}
+limits:
+  batch_size: 20
+  token_budget: 300000
+  context_chars: 100000
+  attempts: 3
+  call_attempts: 2
+  render_attempts: 2

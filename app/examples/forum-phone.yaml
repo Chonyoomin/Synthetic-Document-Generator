@@ -1,0 +1,6 @@
+category: forum
+platform: generic_forum
+prompt: Create a concise iPhone forum discussion about the reading room.
+visual_parameters:
+  surface: mobile
+  device_profile: iphone_island

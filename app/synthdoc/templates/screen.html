@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="screen {{ category }} theme-{{ theme }}">
+<header class="screen-header"><strong>{{ platform | replace('_', ' ') | title }}</strong></header>
+<main>
+<h1>{{ content.title }}</h1>
+{% if presentation %}<div class="social-context">{{ presentation.context }}</div><div class="social-author">{{ presentation.author }} {{ presentation.handle }} · {{ presentation.time }}</div>{% endif %}
+{% for message in (presentation.thread if presentation else []) %}
+<article class="message social-comment" data-message-id="{{ message.message_id }}" data-parent-id="{{ message.parent_id }}" style="margin-left: {{ [message.depth, 4] | min * 12 }}px"><div class="sender">{{ message.sender }} <span>{{ message.handle }}</span></div>{% if message.parent_handle %}<small>Reply to {{ message.parent_handle }}</small>{% endif %}<p>{{ message.text }}</p><time>{{ message.time }}</time></article>
+{% endfor %}
+{% if not presentation %}{% for message in content.get('messages', []) %}
+<article class="message"><div class="sender">{{ message.get('sender', 'Participant') }}</div><p>{{ message.get('text', '') }}</p><time>{{ format_time(message.get('timestamp', ''), 'datetime') if time_context and message.get('timestamp', '') else message.get('timestamp', '') }}</time></article>
+{% endfor %}
+{% endif %}
+{% for paragraph in content.get('paragraphs', []) %}<p class="post">{{ paragraph }}</p>{% endfor %}
+{% for field in content.get('fields', []) %}<section class="field"><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></section>{% endfor %}
+</main>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<footer>SYNTHETIC FICTIONAL DOCUMENT</footer>{% endif %}
+</body>
+</html>

@@ -1,0 +1,17 @@
+body.insurance-layout { color: #203047; font: 10.5pt/1.6 Arial, sans-serif; }
+.policy-header { align-items: center; background: #203956; color: #fff; padding: 13px 18px; }
+.policy-header div { display: flex; flex-direction: column; }
+.policy-header small { color: #c9d7e5; }
+.policy-header span { color: #d9e8f5; letter-spacing: .12em; }
+.policy-banner { padding: 8px 18px; background: #edf2f8; color: #315274; font-size: 8pt; font-weight: 700; letter-spacing: .06em; }
+.insurance-layout main { padding: 20px 0; }
+.policy-kicker { color: #476e97; text-transform: uppercase; font-size: 8pt; letter-spacing: .1em; }
+.insurance-layout h1 { color: #203956; margin: 6px 0 20px; }
+.insurance-layout h2 { color: #203956; font-size: 11pt; border-bottom: 2px solid #d1dce8; padding-bottom: 5px; }
+.policy-summary { border: 1px solid #d1dce8; padding: 10px 16px 16px; background: #fafbfd; }
+.policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+.policy-grid div { display: flex; flex-direction: column; }
+.policy-grid b { color: #6b7e93; font-size: 8pt; text-transform: uppercase; }
+.policy-body, .policy-entry { margin-top: 18px; break-inside: avoid; }
+.policy-entry span { float: right; color: #6b7e93; }
+.insurance-layout footer { border-top: 1px solid #c6d3e2; padding: 10px 0; }

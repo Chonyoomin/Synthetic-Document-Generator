@@ -1,0 +1,25 @@
+@page { size: auto; margin: 0; }
+body.desktop-layout { font: 14px/1.45 Arial, sans-serif; color: #202124; background: #f3f5f8; }
+.desktop-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.desktop-browser-tabs, .desktop-window-bar { display: flex; align-items: center; gap: 18px; min-height: 38px; padding: 0 16px; background: #dce2ea; color: #454b56; font-size: 12px; }
+.desktop-window-dots { color: #9aa3af; letter-spacing: 4px; white-space: nowrap; }
+.desktop-active-tab { display: flex; justify-content: space-between; align-items: center; width: 230px; min-height: 32px; margin-top: 6px; padding: 0 14px; border-radius: 9px 9px 0 0; background: #f6f8fb; }
+.desktop-browser-toolbar { display: flex; align-items: center; gap: 20px; min-height: 42px; padding: 5px 16px; background: #f6f8fb; border-bottom: 1px solid #d9dfe8; color: #697384; }
+.desktop-address { flex: 1; border: 1px solid #e3e7ed; border-radius: 18px; padding: 5px 18px; background: #e9edf3; font-size: 12px; }
+.desktop-window-bar { justify-content: space-between; }
+.desktop-window-bar strong { font-size: 13px; }
+.desktop-placeholder { width: min(100% - 64px, 1060px); margin: 28px auto; padding: 30px 36px; background: #fff; border: 1px solid #dfe4eb; border-radius: 12px; }
+.desktop-placeholder h1 { font-size: 25px; margin: 8px 0 20px; }
+.desktop-section-label { color: #6e7887; font-size: 12px; }
+.desktop-detail { display: flex; gap: 18px; padding: 9px 0; border-bottom: 1px solid #e6eaf0; }
+.desktop-detail b { min-width: 140px; }
+.desktop-placeholder-message { padding: 12px 0; border-bottom: 1px solid #e6eaf0; }
+.desktop-placeholder-message time { margin-left: 14px; color: #687386; font-size: 12px; }
+.desktop-placeholder-message p { margin: 5px 0; }
+body.desktop-layout.theme-dark { color: #e5e8ee; background: #171b22; }
+.desktop-layout.theme-dark .desktop-browser-tabs, .desktop-layout.theme-dark .desktop-window-bar { color: #c8ced8; background: #202630; }
+.desktop-layout.theme-dark .desktop-active-tab, .desktop-layout.theme-dark .desktop-browser-toolbar { color: #c8ced8; background: #2b323e; border-color: #424b59; }
+.desktop-layout.theme-dark .desktop-address { background: #202630; border-color: #46505f; }
+.desktop-layout.theme-dark .desktop-placeholder { background: #222933; border-color: #3d4756; }
+.desktop-layout.theme-dark .desktop-detail, .desktop-layout.theme-dark .desktop-placeholder-message { border-color: #3d4756; }
+.desktop-layout.theme-dark .desktop-section-label, .desktop-layout.theme-dark time { color: #b1bbca; }

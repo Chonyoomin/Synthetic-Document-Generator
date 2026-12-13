@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="manuscript">
+<div class="paper-authors">{% for author in content.manuscript.authors %}<div class="paper-author"><div class="author-name">{{ author.name }}</div>{% for affiliation in author.affiliations %}<div class="author-affiliation">{{ affiliation }}</div>{% endfor %}</div>{% endfor %}</div>
+<section class="paper-abstract"><h2>Abstract</h2><p>{{ content.manuscript.abstract }}</p></section>
+{% if content.manuscript.keywords %}<p class="paper-keywords"><strong>Keywords:</strong> {{ content.manuscript.keywords|join('; ') }}</p>{% endif %}
+{% for section in content.manuscript.sections %}<section class="paper-section"><h2><span class="section-number">{{ loop.index }}</span> {{ section.heading }}</h2>{% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</section>{% endfor %}
+<section class="paper-references"><h2>References</h2><ol>{% for reference in content.manuscript.references %}<li><span class="reference-number">[{{ loop.index }}]</span> {{ reference }}</li>{% endfor %}</ol></section>
+</main>
+{% endblock %}

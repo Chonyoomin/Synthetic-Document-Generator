@@ -1,0 +1,19 @@
+dataset_id: SAMPLE_FICTIONAL_DATASET
+parallel_workers: 2
+seed: 42
+requests:
+  - request_version: 1
+    category: messaging
+    platform: discord
+    artifact_type: discord
+    prompt: Generate a fictional community event chat.
+    quantity: 2
+    target_words: 120
+    output_formats: [png]
+  - request_version: 1
+    category: medical
+    artifact_type: clinical_note
+    prompt: Generate a fictional routine clinic visit record.
+    quantity: 1
+    target_words: 160
+    output_formats: [pdf]

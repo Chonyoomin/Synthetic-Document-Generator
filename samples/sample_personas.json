@@ -1,0 +1,102 @@
+{
+  "sample_type": "persona_data",
+  "note": "Illustrative local persona assignment. These IDs are invented and are not saved user records.",
+  "profiles": {
+    "PERSON_000001": {
+      "identity_id": "PERSON_000001",
+      "role": "sender",
+      "profile_version": 4,
+      "preset_id": "",
+      "personality": "easygoing and unhurried",
+      "archetype": "relaxed",
+      "burst_tendency": "mixed",
+      "bubble_length": "short",
+      "emoji_frequency": "none",
+      "punctuation_style": "polished",
+      "capitalization_style": "mixed",
+      "spelling_error_tendency": "rare",
+      "grammar_style": "fragments",
+      "swearing_level": "occasional",
+      "shorthand_catalog_version": 3,
+      "abbreviation_frequency": "rare",
+      "slang_frequency": "none",
+      "preferred_expression_families": [
+        "uncertainty",
+        "humor"
+      ],
+      "preferred_short_forms": [],
+      "emoji_palette": [],
+      "emotional_expressiveness": "steady",
+      "directness": "indirect",
+      "cadence": "brief",
+      "punctuation": "complete",
+      "vocabulary_register": "casual",
+      "emoji_preference": "none",
+      "guidance": "",
+      "guidance_source": "sender"
+    },
+    "PERSON_000002": {
+      "identity_id": "PERSON_000002",
+      "role": "responder_1",
+      "profile_version": 4,
+      "preset_id": "",
+      "personality": "firm and precise",
+      "archetype": "strict",
+      "burst_tendency": "single",
+      "bubble_length": "medium",
+      "emoji_frequency": "rare",
+      "punctuation_style": "sparse",
+      "capitalization_style": "standard",
+      "spelling_error_tendency": "rare",
+      "grammar_style": "casual",
+      "swearing_level": "mild",
+      "shorthand_catalog_version": 3,
+      "abbreviation_frequency": "none",
+      "slang_frequency": "none",
+      "preferred_expression_families": [
+        "reaction",
+        "humor"
+      ],
+      "preferred_short_forms": [],
+      "emoji_palette": [
+        "✅"
+      ],
+      "emotional_expressiveness": "reflective",
+      "directness": "direct",
+      "cadence": "measured",
+      "punctuation": "fragments",
+      "vocabulary_register": "gentle",
+      "emoji_preference": "rare",
+      "guidance": "",
+      "guidance_source": "responder_1",
+      "emoji_placement": "between_sentences"
+    }
+  },
+  "selection": {
+    "seed": 17,
+    "identity_group": "",
+    "catalog_version": 4,
+    "shorthand_catalog_version": 3,
+    "global_guidance": "",
+    "speaker_styles": {},
+    "speaker_profiles": {
+      "sender": {
+        "archetype": "relaxed",
+        "bubble_length": "short",
+        "abbreviation_frequency": "rare",
+        "slang_frequency": "none"
+      },
+      "responder_1": {
+        "archetype": "strict",
+        "bubble_length": "medium",
+        "abbreviation_frequency": "none",
+        "slang_frequency": "none",
+        "emoji_placement": "between_sentences"
+      }
+    },
+    "no_emojis": false,
+    "no_swearing": false,
+    "no_abbreviations": false,
+    "no_slang": false
+  }
+}

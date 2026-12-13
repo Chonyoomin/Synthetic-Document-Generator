@@ -1,0 +1,10 @@
+request_version: 1
+category: social_media
+platform: reddit
+prompt: Invent a concise community post about a reading-circle meeting with two comments and one reply.
+message_count: {minimum: 3, maximum: 3}
+target_words: 100
+output_formats: [png]
+visual_parameters:
+  surface: desktop_web
+  theme: light

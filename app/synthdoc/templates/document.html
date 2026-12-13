@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="document">
+{% for paragraph in content.paragraphs %}<section><p>{{ paragraph }}</p></section>{% endfor %}
+</main>
+{% endblock %}

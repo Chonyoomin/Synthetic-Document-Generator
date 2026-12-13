@@ -1,0 +1,10 @@
+{% extends "desktop_base.html" %}
+{% block desktop_content %}
+<main class="desktop-placeholder">
+<div class="desktop-section-label">{{ desktop.app_title }}</div>
+<h1 data-required="title">{{ content.title }}</h1>
+{% for paragraph in content.get('paragraphs', []) %}<p data-required="paragraph-{{ loop.index }}">{{ paragraph }}</p>{% endfor %}
+{% for field in content.get('fields', []) %}<div class="desktop-detail" data-required="field-{{ loop.index }}"><b>{{ field.label }}</b><span>{{ field.value }}</span></div>{% endfor %}
+{% for message in content.get('messages', []) %}<article class="desktop-placeholder-message" data-required="message-{{ loop.index }}"><strong>{{ message.sender }}</strong><time>{{ format_time(message.get('timestamp', ''), 'datetime') if time_context and message.get('timestamp', '') else message.get('timestamp', '') }}</time><p>{{ message.text }}</p></article>{% endfor %}
+</main>
+{% endblock %}

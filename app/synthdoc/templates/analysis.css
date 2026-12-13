@@ -1,0 +1,28 @@
+@page { size: A4 landscape; margin: 13mm 16mm 16mm; }
+body { font: 9pt/1.4 sans-serif; color: #253a49; }
+h1 { font: bold 24pt/1.15 sans-serif; color: #163e4d; margin: 0 0 5mm; padding-bottom: 3mm; border-bottom: 2pt solid #007d86; }
+h2 { font: bold 12pt/1.25 sans-serif; color: #163e4d; margin: 0 0 3mm; break-after: avoid; }
+.analysis-note { color: #516573; font-size: 9pt; margin: 0 0 4mm; }
+.analysis-fields { margin: 0 0 4mm; }
+.analysis-fields dt { font-weight: bold; display: inline; }
+.analysis-fields dd { display: inline; margin: 0 6mm 0 2mm; }
+.data-section { margin: 0 0 5mm; }
+.data-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.5pt; }
+.data-table thead { display: table-header-group; }
+.data-table th { background: #163e4d; color: white; text-align: left; font-weight: bold; padding: 3mm; vertical-align: top; overflow-wrap: anywhere; }
+.data-table th small { display: block; font-weight: normal; color: #d0e8e9; }
+.data-table td { border-bottom: .6pt solid #d4e1e6; padding: 3mm; vertical-align: top; overflow-wrap: anywhere; }
+.data-table tbody tr:nth-child(even) { background: #eff5f6; }
+.data-table tr { break-inside: avoid; }
+.data-table .number { text-align: right; font-variant-numeric: tabular-nums; font-weight: bold; color: #006c75; }
+.summary-cards { width: 100%; table-layout: fixed; border-spacing: 3mm 0; margin: 0 0 5mm; break-inside: avoid; }
+.summary-cards td { padding: 3mm 4mm; background: #eff5f6; border-top: 2pt solid #007d86; vertical-align: top; }
+.metric-label { font-size: 8pt; font-weight: bold; color: #42626c; }
+.metric-value { font-size: 22pt; font-weight: bold; color: #163e4d; line-height: 1.3; }
+.metric-value small { font-size: 9pt; font-weight: normal; }
+.metric-detail { font-size: 7pt; color: #58717c; }
+.chart { margin: 0 0 5mm; padding: 3mm 4mm; border: .6pt solid #d4e1e6; break-inside: avoid; }
+.chart-graphic svg { display: block; width: 100%; height: 65mm; }
+.chart-report .chart-graphic svg { height: 85mm; }
+figcaption { font-size: 7pt; color: #58717c; margin-top: 1mm; }
+.marker { margin-bottom: 3mm; }

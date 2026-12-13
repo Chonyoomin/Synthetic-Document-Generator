@@ -1,0 +1,18 @@
+request_version: 1
+prompt: >-
+  Create an invented inventory dashboard with a three-row source table,
+  a bar graph of packet counts by substance code, and calculated cards for
+  total packets, case count, and largest inventory. Use the invented codes
+  SUB-Q17, SUB-R28, SUB-T46 with counts 8, 11, 6 respectively. Add concise
+  packaging-condition and unresolved-risk fields in the table, plus two brief
+  notes. Use invented case codes only. No real names, records, sources,
+  clinical data, lethal-dose quantities, or medical guidance. Keep all
+  lethal-dosage values undetermined. Do not put the table in paragraphs.
+layout: auto
+topic: Coded substance inventory and unresolved risk fields
+tone: concise data overview
+target_words: 200
+quantity: 1
+faker:
+  locale: en_US
+  seed: 1963

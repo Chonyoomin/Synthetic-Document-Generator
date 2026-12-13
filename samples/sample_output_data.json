@@ -1,0 +1,155 @@
+{
+  "sample_type": "structured_content",
+  "note": "Illustrative schema-valid Content payloads for PDF, image/forum, and research-paper routes. These are not rendered or approved artifacts.",
+  "document_content": {
+    "presentation_policy_version": 2,
+    "title": "Archive Room Transfer Note",
+    "paragraphs": [
+      "Custodian A17 moved three sealed folders from Room Q4 to Room R8 during the afternoon check. The receiving custodian counted all three folders and noted one bent outer tab.",
+      "The folders remained closed during transfer. A follow-up condition check is scheduled in the local register."
+    ],
+    "messages": [],
+    "social": null,
+    "email": null,
+    "webpage": null,
+    "fields": [
+      {
+        "label": "Transfer ID",
+        "value": "TRF-Q17"
+      },
+      {
+        "label": "Origin",
+        "value": "Room Q4"
+      },
+      {
+        "label": "Destination",
+        "value": "Room R8"
+      },
+      {
+        "label": "Folder count",
+        "value": "3"
+      }
+    ],
+    "line_items": [],
+    "tables": [],
+    "charts": [],
+    "metrics": [],
+    "display_names": [],
+    "ui_translations": [],
+    "refusal": ""
+  },
+  "image_content": {
+    "presentation_policy_version": 2,
+    "title": "Archive pickup",
+    "paragraphs": [],
+    "messages": [
+      {
+        "sender": "PERSON_000001",
+        "text": "i have the box list for shelf A17. can we meet after lunch?",
+        "timestamp": "2026-04-12T13:05:00+00:00",
+        "message_id": "",
+        "parent_id": "",
+        "handle": "",
+        "likes": 0
+      },
+      {
+        "sender": "PERSON_000002",
+        "text": "Yes. Meet at Room R8 at 14:00. I will bring the receipt log.",
+        "timestamp": "2026-04-12T13:07:00+00:00",
+        "message_id": "",
+        "parent_id": "",
+        "handle": "",
+        "likes": 0
+      }
+    ],
+    "social": null,
+    "email": null,
+    "webpage": null,
+    "fields": [],
+    "line_items": [],
+    "tables": [],
+    "charts": [],
+    "metrics": [],
+    "display_names": [],
+    "ui_translations": [],
+    "refusal": ""
+  },
+  "forum_content": {
+    "presentation_policy_version": 2,
+    "title": "Reading Room Shelf Labels",
+    "paragraphs": [
+      "Room R8 needs a clearer label for the returned folder shelf. The proposed code is R8-FOLDER."
+    ],
+    "messages": [
+      {
+        "sender": "PERSON_000002",
+        "text": "That code matches the return log. I can update the shelf card tomorrow.",
+        "timestamp": "2026-04-12T13:07:00+00:00",
+        "message_id": "reply_1",
+        "parent_id": "",
+        "handle": "",
+        "likes": 0
+      }
+    ],
+    "social": null,
+    "email": null,
+    "webpage": null,
+    "forum": {
+      "contract_version": 1,
+      "platform": "generic_forum",
+      "site_name": "Avenq Forum",
+      "context": "Reading room",
+      "author": "PERSON_000001",
+      "published_at": "2026-04-12T13:05:00+00:00",
+      "host": null,
+      "path": null,
+      "navigation": [
+        "Discussions",
+        "Members"
+      ]
+    },
+    "fields": [],
+    "line_items": [],
+    "tables": [],
+    "charts": [],
+    "metrics": [],
+    "display_names": [],
+    "ui_translations": [],
+    "refusal": ""
+  },
+  "research_paper_content": {
+    "title": "Topic Grouping in an Invented Card Archive",
+    "manuscript": {
+      "authors": [
+        {
+          "name": "Luma Vey",
+          "affiliations": [
+            "Atrium Methods Institute"
+          ]
+        }
+      ],
+      "abstract": "We compared two arrangements of a fictional card collection using the same ordered queries.",
+      "keywords": [
+        "retrieval",
+        "topic grouping"
+      ],
+      "sections": [
+        {
+          "heading": "Methods",
+          "paragraphs": [
+            "We assigned invented topic codes to each card and counted the positions inspected for each query."
+          ]
+        },
+        {
+          "heading": "Results and limitations",
+          "paragraphs": [
+            "Grouping reduced inspected positions in this small collection. The query order limits broader conclusions."
+          ]
+        }
+      ],
+      "references": [
+        "Navi Orrel. Ordered card collections. Cedar Methods Notes, 2024."
+      ]
+    }
+  }
+}

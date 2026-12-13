@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "data_components.html" as data %}
+{% block body %}
+<main class="analysis table-first">
+{{ data.introduction(content) }}
+{{ data.data_tables(content) }}
+{{ data.summaries(visuals) }}
+{{ data.charts(visuals) }}
+</main>
+{% endblock %}

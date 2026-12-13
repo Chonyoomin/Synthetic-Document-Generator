@@ -1,0 +1,3 @@
+{% extends 'news_base.html' %}{% import 'news_parts.html' as p %}{% block page %}
+<header class="journal-masthead"><strong data-required="publisher">{{ article.publisher }}</strong><span>Ideas worth a closer look</span>{{ p.nav() }}</header>
+<main class="journal-page"><article>{{ p.heading(article) }}<div class="journal-columns">{{ p.body(article) }}<aside>{{ p.sponsor() }}{{ p.related(article,'From the newsroom') }}</aside></div></article></main>{% endblock %}

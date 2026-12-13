@@ -1,0 +1,237 @@
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+.phone-screen{--phone-bg:#fff;--phone-surface:#f7f8fa;--phone-text:#18212b;--phone-muted:#566373;--phone-line:#e2e6eb;--phone-accent:#2565a8;--phone-bubble:#eef1f4;--phone-outgoing:#dcecfb;width:var(--phone-width);height:var(--phone-height);overflow:hidden;background:var(--phone-bg);color:var(--phone-text);font:13px/1.38 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.phone-root{position:relative;width:var(--phone-width);height:var(--phone-height);overflow:hidden;background:var(--phone-bg)}
+.phone-status{position:absolute;z-index:5;inset:0 0 auto 0;height:var(--safe-top);background:var(--phone-surface);color:var(--phone-text)}
+.phone-clock,.phone-status-icon{position:absolute;display:flex;align-items:center;justify-content:center;z-index:2}
+.phone-clock{font-size:14px;font-weight:760;white-space:nowrap}
+.phone-cutout{position:absolute;z-index:3;background:#050506}
+.phone-cutout-pill{border-radius:22px}
+.phone-cutout-notch{border-radius:0 0 18px 18px}
+.phone-cutout-circle{border-radius:50%}
+.phone-app{position:absolute;top:var(--safe-top);bottom:var(--safe-bottom);left:0;right:0;display:flex;flex-direction:column;min-height:0;background:var(--phone-bg)}
+.phone-app-header{display:flex;align-items:center;gap:9px;min-height:56px;flex:none;padding:6px 14px;border-bottom:1px solid var(--phone-line);background:var(--phone-surface)}
+.phone-back{width:18px;flex:none;color:var(--phone-accent);font-size:29px;line-height:1}
+.phone-header-avatar{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:50%;background:#a7c0d8;color:#234765;font-weight:750;font-size:15px}
+.phone-header-avatar img,.phone-chat-avatar img,.phone-post-avatar img,.phone-comment-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.phone-header-title{display:flex;flex:1;flex-direction:column;min-width:0}
+.phone-header-title strong{font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.phone-header-title small{color:var(--phone-muted);font-size:10px}
+.phone-header-actions{flex:none;color:var(--phone-accent);font-size:18px;white-space:nowrap}
+#phone-pane{flex:1;min-height:0;overflow:hidden;background:var(--phone-bg)}
+#phone-content{min-height:100%;padding:10px 13px 14px;overflow:visible}
+.phone-system-nav{position:absolute;z-index:5;left:0;right:0;bottom:0;height:var(--safe-bottom);display:flex;align-items:center;justify-content:center;gap:70px;background:var(--phone-surface);color:var(--phone-text)}
+.phone-home-indicator{display:block;width:112px;height:5px;border-radius:4px;background:var(--phone-text)}
+.phone-system-nav:has(>span:nth-child(3)){font-size:17px}
+.phone-composer{display:flex;align-items:center;gap:9px;min-height:54px;flex:none;padding:7px 12px;border-top:1px solid var(--phone-line);background:var(--phone-surface)}
+.phone-composer>span{color:var(--phone-accent);font-size:21px;line-height:1}
+.phone-composer>div{flex:1;padding:8px 12px;border:1px solid var(--phone-line);border-radius:20px;background:var(--phone-bg);color:var(--phone-muted)}
+.phone-bottom-nav{display:flex;align-items:center;justify-content:space-around;min-height:49px;flex:none;border-top:1px solid var(--phone-line);background:var(--phone-surface);color:var(--phone-accent);font-size:21px}
+.phone-topic{padding:9px 10px;margin-bottom:8px;border:1px solid var(--phone-line);border-radius:10px;background:var(--phone-surface);overflow-wrap:anywhere}
+.phone-topic-label{color:var(--phone-muted);font-size:9px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+.phone-topic h1{margin:3px 0 5px;font-size:15px;line-height:1.25}
+.phone-topic p{margin:4px 0;white-space:pre-wrap}
+.category-messaging .phone-topic,.category-customer_service .phone-topic{padding:6px 9px;margin-bottom:5px;border:0;border-left:3px solid var(--phone-accent);border-radius:5px}
+.category-messaging .phone-topic h1,.category-customer_service .phone-topic h1{margin:2px 0 3px;font-size:13px}
+.category-messaging .phone-topic p,.category-customer_service .phone-topic p{margin:2px 0;font-size:12px}
+.category-messaging .phone-topic .phone-field,.category-customer_service .phone-topic .phone-field{margin-top:2px;font-size:12px}
+.phone-field{display:flex;gap:9px;margin-top:5px;overflow-wrap:anywhere}
+.phone-field b{min-width:82px}
+.phone-chat-thread{display:flex;flex-direction:column;gap:7px}
+.phone-chat-message{display:flex;align-items:flex-end;gap:6px;min-width:0}
+.phone-chat-message.phone-outgoing{justify-content:flex-end}
+.phone-chat-avatar{display:flex;align-items:center;justify-content:center;flex:none;width:25px;height:25px;border-radius:50%;background:#9db9d1;color:#25415f;font-size:11px;font-weight:750}
+.phone-chat-avatar-spacer{background:transparent!important;color:transparent!important}
+.phone-chat-bubble{max-width:78%;min-width:120px;padding:7px 9px 6px;border-radius:13px;background:var(--phone-bubble);overflow-wrap:anywhere}
+.phone-outgoing .phone-chat-bubble{background:var(--phone-outgoing)}
+.phone-chat-bubble strong{display:block;color:var(--phone-accent);font-size:11px}
+.phone-message-handle,.phone-message-likes{display:block;color:var(--phone-muted);font-size:10px}
+.phone-reaction{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border:1px solid var(--phone-line);border-radius:11px;background:var(--phone-surface);color:var(--phone-text);font-size:10px;font-weight:700}
+.phone-chat-bubble p{margin:3px 0;white-space:pre-wrap}
+.phone-chat-bubble time{display:block;color:var(--phone-muted);font-size:9px;text-align:right;overflow-wrap:anywhere}
+.phone-discord-message{align-items:flex-start;padding:3px 0}
+.phone-discord-message .phone-chat-avatar{width:31px;height:31px}
+.phone-discord-message .phone-chat-bubble{max-width:none;flex:1;padding:0;background:transparent}
+.phone-discord-message .phone-chat-bubble strong{display:inline-block;margin-right:7px}
+.phone-discord-message .phone-chat-bubble time{display:inline-block;text-align:left}
+.phone-discord-message .phone-chat-bubble p{margin:2px 0}
+.phone-video-stage{position:relative;display:flex;align-items:center;justify-content:center;height:132px;margin:-10px -13px 11px;background:#17191e;color:#fff}
+.phone-video-stage span{font-size:31px}
+.phone-video-stage b{position:absolute;top:10px;left:12px;padding:2px 5px;background:#db2525;font-size:10px}
+.phone-post{padding:5px 2px 10px;border-bottom:1px solid var(--phone-line);overflow-wrap:anywhere}
+.phone-post-meta{display:flex;align-items:center;gap:7px;min-width:0}
+.phone-post-avatar,.phone-comment-avatar{display:flex;align-items:center;justify-content:center;flex:none;width:29px;height:29px;border-radius:50%;background:#b7cadc;color:#284a67;font-weight:750}
+.phone-post-meta>div{display:flex;flex:1;flex-direction:column;min-width:0}
+.phone-post-meta strong{font-size:11px}
+.phone-post-meta small{color:var(--phone-muted);font-size:9px}
+.phone-post-meta time{color:var(--phone-muted);font-size:9px;text-align:right;overflow-wrap:anywhere;max-width:116px}
+.phone-post h1{margin:8px 0 6px;font-size:18px;line-height:1.22}
+.phone-post-paragraph{margin:6px 0;white-space:pre-wrap}
+.phone-post-actions{display:flex;justify-content:space-between;margin-top:9px;color:var(--phone-muted);font-size:11px}
+.phone-comments{padding:9px 2px}
+.phone-section-heading{margin-bottom:8px;font-size:12px;font-weight:750}
+.phone-comment{display:flex;gap:7px;margin:0 0 10px;padding:0 0 9px;border-bottom:1px solid var(--phone-line);min-width:0}
+.phone-comment-avatar{width:25px;height:25px;font-size:11px}
+.phone-comment-main{flex:1;min-width:0;overflow-wrap:anywhere}
+.phone-comment-meta{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.phone-comment-meta strong{font-size:11px}
+.phone-comment-handle{color:var(--phone-muted);font-size:10px}
+.phone-comment-meta time{color:var(--phone-muted);font-size:9px}
+.phone-comment-main p{margin:3px 0;white-space:pre-wrap}
+.phone-reply-label,.phone-comment-actions{color:var(--phone-muted);font-size:10px}
+.phone-depth-1{margin-left:15px}.phone-depth-2{margin-left:30px}.phone-depth-3,.phone-depth-4{margin-left:45px}
+.phone-imessage-header{position:relative;justify-content:center;min-height:68px}
+.phone-imessage-header .phone-back{position:absolute;left:14px}
+.phone-imessage-header .phone-header-actions{position:absolute;right:14px}
+.phone-imessage-contact{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:68%;min-width:0;line-height:1.1;text-align:center}
+.phone-imessage-contact .phone-header-avatar{width:30px;height:30px;font-size:12px}
+.phone-imessage-contact strong{max-width:100%;font-size:11px;overflow-wrap:anywhere}
+.phone-imessage-contact small{color:var(--phone-muted);font-size:9px}
+.phone-imessage-group .phone-header-avatar{border:2px solid var(--phone-bg);box-shadow:4px 0 0 -1px #8ba8c3}
+.phone-imessage-group .phone-header-avatar:has(img){border:0;box-shadow:none}
+.phone-reddit-meta strong{color:var(--phone-text)}
+.phone-reddit-meta small span:last-child{font-weight:650}
+.platform-reddit .phone-post-actions{align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.platform-reddit .phone-post-actions>span:not(.phone-post-views){display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:15px;background:var(--phone-surface)}
+.phone-vote{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.phone-vote b{font-weight:700}
+.platform-reddit .phone-section-heading{display:flex;justify-content:space-between}
+.platform-reddit .phone-section-heading small{color:var(--phone-muted);font-size:10px;font-weight:500}
+.platform-reddit .phone-comment-actions{display:flex;align-items:center;gap:10px;margin-top:3px}
+.platform-reddit .phone-comment-actions .phone-vote{padding:2px 6px;border-radius:12px;background:var(--phone-surface)}
+.platform-instagram .phone-post{padding-top:0}
+.phone-instagram-meta{padding:6px 0}
+.phone-instagram-meta>span:last-child{font-size:18px}
+.phone-instagram-caption h1{font-size:15px;margin:5px 0}
+.platform-instagram .phone-post-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:6px}
+.phone-instagram-controls{display:inline-flex;gap:11px;color:var(--phone-text);font-size:18px}
+.phone-instagram-counts{display:flex;gap:9px;flex-basis:100%;color:var(--phone-text);font-size:10px}
+.phone-instagram-counts b{font-weight:650}
+.platform-instagram .phone-comment-actions{display:flex;gap:9px}
+.platform-instagram .phone-comment-actions span:last-child{margin-left:auto}
+.platform-x .phone-post-actions{gap:9px;flex-wrap:wrap;justify-content:flex-start}
+.platform-x .phone-post-actions>span{display:inline-flex;align-items:center;gap:3px}
+.platform-x .phone-post-actions>span:last-of-type{margin-left:auto}
+.platform-x .phone-comment-actions{display:flex;justify-content:space-between;max-width:260px}
+.platform-x .phone-comment-actions b{font-weight:500}
+.phone-post-views{color:var(--phone-muted);font-size:10px}
+.phone-screen.theme-dark .phone-reaction{border-color:#6b7b8c;background:#344150;color:#f4f7fb}
+.platform-imessage{--phone-accent:#1165bf;--phone-outgoing:#176fd3}
+.platform-imessage .phone-outgoing .phone-chat-bubble{color:#fff}
+.platform-imessage .phone-outgoing .phone-chat-bubble strong,.platform-imessage .phone-outgoing .phone-chat-bubble time{color:#f4f8ff}
+.platform-whatsapp{--phone-accent:#096a56;--phone-outgoing:#dcf6d8;--phone-bg:#ece7df}
+.platform-whatsapp .phone-topic,.platform-whatsapp .phone-chat-bubble{background:#fff}
+.platform-whatsapp .phone-outgoing .phone-chat-bubble{background:var(--phone-outgoing)}
+.platform-telegram{--phone-accent:#116b9b;--phone-outgoing:#d8f1dc;--phone-bg:#e9f0f2}
+.platform-telegram .phone-chat-bubble{background:#fff}
+.platform-telegram .phone-outgoing .phone-chat-bubble{background:var(--phone-outgoing)}
+.platform-messenger{--phone-accent:#0869d5;--phone-outgoing:#0d69d2}
+.platform-messenger .phone-outgoing .phone-chat-bubble{color:#fff}
+.platform-messenger .phone-outgoing .phone-chat-bubble strong,.platform-messenger .phone-outgoing .phone-chat-bubble time{color:#f0f7ff}
+.platform-discord{--phone-bg:#303238;--phone-surface:#292b30;--phone-text:#f1f2f5;--phone-muted:#bcc4cf;--phone-line:#45474d;--phone-accent:#bec1ff;--phone-bubble:#373a40;--phone-outgoing:#373a40}
+.platform-discord .phone-header-avatar{background:#5865a8;color:#fff}
+.platform-reddit{--phone-accent:#ad3a13}
+.platform-reddit .phone-post-avatar,.platform-reddit .phone-comment-avatar{background:#f8d2c0;color:#7f2c13}
+.platform-instagram{--phone-accent:#954779}
+.platform-instagram .phone-post-avatar,.platform-instagram .phone-comment-avatar{background:#d9b0c9;color:#5d294c}
+.platform-x{--phone-accent:#17639b}
+.platform-youtube_comments,.platform-livestream_chat{--phone-accent:#b82929}
+.platform-livestream_chat .phone-comment{margin-bottom:5px;padding-bottom:5px}
+.platform-forum .phone-post{padding:10px;border:1px solid var(--phone-line);border-radius:9px;background:var(--phone-surface)}
+.platform-forum .phone-post-avatar,.platform-forum .phone-comment-avatar{border-radius:6px;background:#8daecb;color:#193c58}
+.platform-forum .phone-comment{padding:8px;border:1px solid var(--phone-line);border-radius:7px;background:var(--phone-surface)}
+.platform-customer_service{--phone-accent:#12687f}
+.phone-screen.theme-dark:not(.platform-discord){--phone-bg:#171b22;--phone-surface:#232a35;--phone-text:#edf2f8;--phone-muted:#b6c3d2;--phone-line:#3e4856;--phone-accent:#8abdf1;--phone-bubble:#303947;--phone-outgoing:#285277}
+.phone-screen.theme-dark.platform-imessage .phone-outgoing .phone-chat-bubble,.phone-screen.theme-dark.platform-messenger .phone-outgoing .phone-chat-bubble{background:#1769bd}
+.platform-imessage{--phone-surface:#f8f9fb;--phone-bubble:#e7e7e9;--phone-outgoing:#38aaf5;--phone-accent:#0875df}
+.platform-imessage .phone-status{background:#f8f9fb}
+.platform-imessage .phone-imessage-header{min-height:103px;padding:5px 12px 10px;border-bottom:0;background:linear-gradient(180deg,rgba(249,250,252,.94),rgba(249,250,252,.76));backdrop-filter:blur(16px)}
+.platform-imessage .phone-ios26-control{position:absolute;top:15px;display:flex;align-items:center;justify-content:center;width:39px;height:39px;border:1px solid rgba(255,255,255,.86);border-radius:50%;background:rgba(255,255,255,.77);box-shadow:0 3px 14px rgba(38,48,65,.08);color:#15191f}
+.platform-imessage .phone-imessage-header .phone-back{left:13px;font-size:31px;line-height:1;padding-bottom:5px}
+.platform-imessage .phone-imessage-header .phone-header-actions{right:13px}
+.platform-imessage .phone-imessage-contact{gap:3px;max-width:62%}
+.platform-imessage .phone-imessage-contact .phone-header-avatar{width:47px;height:47px;border:2px solid #fff;border-radius:50%;background:#d8dce4;color:#344052;font-size:20px;box-shadow:0 2px 8px rgba(25,35,50,.12)}
+.platform-imessage .phone-imessage-contact strong{display:flex;align-items:center;gap:4px;max-width:100%;padding:4px 10px;border-radius:17px;background:rgba(255,255,255,.9);box-shadow:0 2px 9px rgba(35,45,60,.05);font-size:13px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.platform-imessage .phone-imessage-contact strong span{color:#8b929c;font-size:20px;font-weight:400;line-height:10px}
+.platform-imessage .phone-imessage-contact small{font-size:9px}
+.platform-imessage #phone-content{padding-top:11px}
+.platform-imessage .phone-chat-thread{gap:8px}
+.platform-imessage .phone-chat-bubble{position:relative;max-width:79%;padding:9px 12px 7px;border-radius:21px;background:#e7e7e9}
+.platform-imessage .phone-outgoing .phone-chat-bubble{background:linear-gradient(180deg,#49b4fb,#299ff0);color:#fff}
+.platform-imessage .phone-chat-bubble:after{position:absolute;bottom:0;width:13px;height:16px;content:""}
+.platform-imessage .phone-incoming .phone-chat-bubble:after{left:-4px;background:#e7e7e9;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.platform-imessage .phone-outgoing .phone-chat-bubble:after{right:-4px;background:#299ff0;clip-path:polygon(0 0,100% 100%,0 100%)}
+.platform-imessage .phone-chat-bubble p{margin:1px 0 3px;font-size:15px;line-height:1.32}
+.platform-imessage .phone-chat-bubble time{font-size:9px;color:#68727e}
+.platform-imessage .phone-outgoing .phone-chat-bubble time{color:#f2faff}
+.platform-imessage .phone-ios26-composer{min-height:61px;gap:10px;padding:7px 13px 8px;border:0;background:linear-gradient(180deg,rgba(250,251,253,.8),#f8f9fb);backdrop-filter:blur(14px)}
+.platform-imessage .phone-ios26-composer .phone-ios26-add{display:flex;align-items:center;justify-content:center;flex:none;width:37px;height:37px;border-radius:50%;background:#fff;color:#161b22;font-size:30px;font-weight:300;box-shadow:0 2px 12px rgba(30,40,55,.07)}
+.platform-imessage .phone-ios26-composer .phone-ios26-input{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-height:40px;padding:4px 5px 4px 14px;border:1px solid #e5e8ed;border-radius:23px;background:#fff;color:#89919d;font-size:15px}
+.platform-imessage .phone-ios26-composer .phone-ios26-send{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;background:#0784fa;color:#fff;font-size:23px;line-height:1}
+.phone-screen.theme-dark.platform-whatsapp{--phone-accent:#71dfbf;--phone-outgoing:#285647}
+.phone-screen.theme-dark.platform-telegram{--phone-accent:#89c8f0;--phone-outgoing:#285773}
+.phone-screen.theme-dark.platform-whatsapp .phone-topic,.phone-screen.theme-dark.platform-whatsapp .phone-chat-bubble,.phone-screen.theme-dark.platform-telegram .phone-chat-bubble{background:var(--phone-bubble)}
+.phone-screen.theme-dark.platform-whatsapp .phone-outgoing .phone-chat-bubble,.phone-screen.theme-dark.platform-telegram .phone-outgoing .phone-chat-bubble{background:var(--phone-outgoing)}
+.phone-screen.theme-dark.platform-reddit{--phone-accent:#ff966f}
+.phone-screen.theme-dark.platform-reddit .phone-post-avatar,.phone-screen.theme-dark.platform-reddit .phone-comment-avatar{background:#713c2d;color:#fff}
+.phone-screen.theme-dark.platform-forum .phone-post-avatar,.phone-screen.theme-dark.platform-forum .phone-comment-avatar{background:#34536c;color:#f3f8ff}
+.phone-screen.theme-dark.platform-instagram{--phone-accent:#e6a5d3}
+.phone-screen.theme-dark.platform-instagram .phone-post-avatar,.phone-screen.theme-dark.platform-instagram .phone-comment-avatar{background:#633f59;color:#fff}
+.phone-screen.theme-dark.platform-youtube_comments,.phone-screen.theme-dark.platform-livestream_chat{--phone-accent:#ff8e8e}
+.phone-screen.theme-dark.platform-customer_service{--phone-accent:#86d1e7}
+.os-android .phone-clock{font-size:13px}
+.os-android .phone-system-nav{font-size:18px}
+.phone-product-image{width:100%;max-height:360px;overflow:hidden;background:#eceff2}
+.phone-product-image img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover}
+
+.platform-dating_profile{--phone-bg:#fff;--phone-surface:#fff;--phone-text:#161616;--phone-muted:#666;--phone-line:#ececec;--phone-accent:#161616}
+.phone-dating-header{justify-content:space-between;min-height:54px;padding:0 19px;background:#fff;border-bottom:0}
+.phone-dating-header strong{font-size:15px;font-weight:760;letter-spacing:.13em;text-transform:uppercase}
+.phone-dating-header span:nth-child(2){font-size:14px;font-weight:650}
+.phone-dating-header span:last-child{font-size:20px}
+.platform-dating_profile #phone-content{padding:5px 15px 18px}
+.phone-dating-intro{padding:6px 5px 12px}
+.phone-dating-kicker{color:#737373;font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.phone-dating-intro h1{margin:4px 0 0;font-size:15px;font-weight:500;line-height:1.3}
+.phone-dating-card{display:grid;grid-template-columns:1fr;grid-template-rows:1fr;height:410px;overflow:hidden;border-radius:12px;background:#8e6174;color:#fff}
+.phone-dating-art{grid-area:1/1;position:relative;overflow:hidden;background:radial-gradient(circle at 70% 17%,#f1c699 0 8%,transparent 24%),linear-gradient(164deg,#bea2b7 0%,#ae7c8d 34%,#a95763 57%,#5b4d70 82%,#26354e 100%)}
+.phone-dating-art:after{position:absolute;inset:42% 0 0;content:"";background:linear-gradient(transparent,rgba(0,0,0,.18) 38%,rgba(0,0,0,.77))}
+.phone-dating-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%}
+.phone-dating-silhouette{position:relative;display:block;width:56%;height:56%;margin:55% auto 0;border-radius:48% 48% 0 0;background:#332d3c;filter:blur(1px)}
+.phone-dating-silhouette:before{position:absolute;left:34%;top:-29%;width:32%;height:48%;border-radius:48%;background:#40313e;content:""}
+.phone-dating-identity{grid-area:1/1;position:relative;z-index:1;align-self:end;margin:0 18px 20px 20px;text-shadow:0 1px 3px #333}
+.phone-dating-identity strong{display:block;font-size:28px;font-weight:650;line-height:1.12}
+.phone-dating-facts{display:flex;flex-direction:column;gap:2px;margin-top:5px;font-size:12px}
+.phone-dating-actions{display:flex;justify-content:center;align-items:center;gap:18px;height:65px}
+.phone-dating-actions span{display:flex;justify-content:center;align-items:center;width:42px;height:42px;border:1px solid #e3e3e3;border-radius:50%;background:#fff;color:#141414;font-size:26px;line-height:1}
+.phone-dating-actions span:nth-child(3){background:#101010;color:#fff;border-color:#101010}
+.phone-dating-bio{margin:4px 5px 9px;font-size:12px;line-height:1.4}
+.phone-dating-note{padding:10px 5px;border-top:1px solid var(--phone-line);font-size:11px}
+.phone-dating-note time{margin-left:8px;color:var(--phone-muted)}
+.phone-dating-note p{margin:5px 0 0}
+.platform-dating_profile .phone-bottom-nav{min-height:55px;color:#777;font-size:23px}
+.platform-dating_profile .phone-bottom-nav span:nth-child(2){color:#161616}
+.phone-screen.theme-dark.platform-dating_profile{--phone-bg:#151515;--phone-surface:#151515;--phone-text:#f8f8f8;--phone-muted:#bbb;--phone-line:#424242;--phone-accent:#f8f8f8}
+.theme-dark .phone-dating-header{background:#151515}.theme-dark .phone-dating-actions span{background:#242424;color:#fff;border-color:#555}.theme-dark .phone-dating-actions span:nth-child(3){background:#f8f8f8;color:#111}
+
+.platform-linkedin{--phone-bg:#fff;--phone-surface:#fff;--phone-text:#1f2328;--phone-muted:#737a80;--phone-line:#d7dce0;--phone-accent:#0a66c2}
+.platform-linkedin .phone-status,.platform-linkedin .phone-system-nav{background:var(--phone-bg)}
+.platform-linkedin .phone-linkedin-header{min-height:60px;gap:18px;background:var(--phone-bg)}
+.platform-linkedin .phone-linkedin-header .phone-back{width:22px;font-size:27px;color:var(--phone-text)}
+.platform-linkedin .phone-linkedin-header .phone-header-title strong{font-size:18px;font-weight:650}
+.platform-linkedin .phone-linkedin-header .phone-header-actions{font-size:25px;color:var(--phone-muted)}
+.platform-linkedin #phone-content{padding:0 0 15px}
+.platform-linkedin .phone-linkedin-message{padding:12px 12px 25px;border-bottom:1px solid var(--phone-line);overflow-wrap:anywhere}
+.platform-linkedin .phone-linkedin-meta{display:flex;align-items:center;gap:6px;color:var(--phone-muted);font-size:12px}
+.platform-linkedin .phone-linkedin-meta .phone-chat-avatar{width:34px;height:34px;margin-right:3px;background:#6e879d;color:#fff;font-size:15px}
+.platform-linkedin .phone-linkedin-meta strong{min-width:0;color:var(--phone-text);font-size:15px;overflow-wrap:anywhere}
+.platform-linkedin .phone-linkedin-meta time{white-space:nowrap}
+.platform-linkedin .phone-linkedin-copy{margin-left:43px}
+.platform-linkedin .phone-linkedin-copy h1{margin:3px 0 5px;font-size:15px;line-height:1.3;font-weight:650}
+.platform-linkedin .phone-linkedin-copy p,.platform-linkedin .phone-linkedin-extra{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.5}
+.platform-linkedin .phone-linkedin-extra{margin:0 12px 12px 55px}
+.platform-linkedin .phone-composer{min-height:66px;padding:8px 14px;background:var(--phone-bg)}
+.platform-linkedin .phone-composer>span{font-size:25px;color:var(--phone-muted)}
+.platform-linkedin .phone-composer>div{border:0;border-radius:5px;background:#eef0f1;padding:12px;color:var(--phone-muted)}
+.phone-screen.theme-dark.platform-linkedin{--phone-bg:#1d2226;--phone-surface:#1d2226;--phone-text:#e8e9ea;--phone-muted:#a8abad;--phone-line:#40464b;--phone-accent:#70b5f9}
+.phone-screen.theme-dark.platform-linkedin .phone-composer>div{background:#384046}

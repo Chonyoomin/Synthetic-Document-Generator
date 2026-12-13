@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="medical-layout theme-{{ theme }}">
+<header class="clinical-header"><div class="clinical-mark">✚</div><div><strong>Health Record</strong><small>Clinical document</small></div><span>RECORD</span></header>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<div class="clinical-banner">SYNTHETIC FICTIONAL DOCUMENT · NOT A REAL MEDICAL RECORD</div>{% endif %}
+<main>
+<div class="clinical-kicker">{{ platform | replace('_', ' ') | title }}</div>
+<h1>{{ content.title }}</h1>
+{% if content.get('fields', []) %}<section class="clinical-demographics"><h2>Record details</h2><div class="clinical-grid">{% for field in content.get('fields', []) %}<div><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></div>{% endfor %}</div></section>{% endif %}
+{% if content.get('paragraphs', []) %}<section class="clinical-notes"><h2>Clinical narrative</h2>{% for paragraph in content.get('paragraphs', []) %}<p>{{ paragraph }}</p>{% endfor %}</section>{% endif %}
+{% for message in content.get('messages', []) %}<section class="clinical-entry"><b>{{ message.get('sender', 'Clinician') }}</b><time>{{ format_time(message.get('timestamp', ''), 'datetime') if time_context and message.get('timestamp', '') else message.get('timestamp', '') }}</time><p>{{ message.get('text', '') }}</p></section>{% endfor %}
+</main>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<footer>FICTIONAL SAMPLE · {{ content.title }}</footer>{% endif %}
+</body>
+</html>

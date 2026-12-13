@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="platform-livestream-chat theme-{{ theme }}">
+<div class="live-shell">
+<div class="live-status">{{ phone_clock if time_context else '9:41' }} <span>▂▄▆ ◕ ▰</span></div>
+<header class="live-appbar"><span class="live-play">▶</span><strong>YouTube</strong><span>⌕ &nbsp;⋮</span></header>
+<main class="live-main">
+<section class="live-stream-context"><div class="live-kicker"><span>LIVE</span><span>{{ presentation.views }} watching</span></div><h1>{{ content.title }}</h1><div class="live-channel">{{ presentation.context }}</div>{% for paragraph in content.get('paragraphs', []) %}<p>{{ paragraph }}</p>{% endfor %}{% for field in content.get('fields', []) if not (field.get('label', '') | lower in ['context', 'community', 'channel'] and field.get('value', '') == presentation.context) %}<div class="live-detail"><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></div>{% endfor %}</section>
+<section class="live-chat-panel"><div class="live-chat-mode"><strong>{{ presentation.chat_mode }} ⌄</strong><span>⋮</span></div><div class="live-rows">{% for item in presentation.messages %}<div class="live-row"><time>{{ item.time }}</time><b>{{ item.handle }}</b><span>{{ item.text }}</span></div>{% endfor %}</div></section>
+</main>
+<div class="live-compose"><span>Chat…</span><span>☺ &nbsp;➤</span></div>
+<nav class="live-nav"><span>⌂</span><span>▣</span><span>⊕</span><span>▤</span><span>◯</span></nav>
+</div>
+</body>
+</html>

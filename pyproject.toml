@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthetic-agents"
+version = "0.1.0"
+description = "Synthetic PDF generation with adaptive model routing and human approval"
+requires-python = ">=3.11"
+dependencies = ["langchain>=1.0,<2", "langgraph>=1.0,<2", "pydantic>=2.10,<3", "PyYAML>=6,<7", "Faker>=30,<40", "Jinja2>=3.1,<4", "WeasyPrint>=70,<71", "pypdf>=6,<7", "playwright>=1.55,<2", "Pillow>=11,<14", "tinycss2>=1.4,<2"]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=1.0,<2"]
+dev = ["pytest>=8,<10"]
+mcp = ["mcp>=2,<3"]
+
+[project.scripts]
+synthetic-agents = "synthetic_agents.__main__:main"
+synthdoc = "synthdoc.__main__:main"
+synthdoc-mcp = "synthdoc.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "app"]
+include = ["synthetic_agents*", "synthdoc*"]
+
+[tool.setuptools.package-data]
+synthdoc = ["templates/*.html", "templates/*.css", "codex.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "app/tests"]
+pythonpath = ["src", "app"]

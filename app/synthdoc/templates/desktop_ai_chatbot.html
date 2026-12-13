@@ -1,0 +1,27 @@
+{% extends "desktop_base.html" %}
+{% block desktop_content %}
+<div class="ac-app{% if chat.activity_enabled %} ac-activity{% endif %}">
+<aside class="ac-sidebar">
+<div class="ac-brand"><span class="ac-brand-mark" aria-hidden="true">✦</span><strong>Conversations</strong></div>
+<div class="ac-new"><span aria-hidden="true">＋</span> New conversation</div>
+<div class="ac-search">Search conversations</div>
+<div class="ac-history-label">Recent</div>
+{% if chat.activity_enabled %}<div class="ac-selected" data-required="selected-conversation">{{ content.title }}</div>
+<div class="ac-history">{% for row in chat.adjacent if not row.selected %}<div class="ac-history-item ac-activity-row" data-activity-kind="adjacent_conversations" data-activity-id="{{ row.conversation_id }}"><strong data-required="adjacent-name-{{ row.conversation_id }}">{{ row.name }}</strong><span data-required="adjacent-preview-{{ row.conversation_id }}">{{ row.preview }}</span><time data-required="adjacent-time-{{ row.conversation_id }}">{{ row.time }}</time>{% if row.unread %}<b data-required="adjacent-unread-{{ row.conversation_id }}">{{ row.unread }}</b>{% endif %}</div>{% endfor %}</div>{% else %}<div class="ac-selected">{{ content.title }}</div>
+<div class="ac-history-item">Reading list ideas</div>
+<div class="ac-history-item">Planning the week</div>{% endif %}
+<div class="ac-sidebar-bottom"><span class="ac-account" aria-hidden="true">Y</span><span>You</span><span aria-hidden="true">⋯</span></div>
+</aside>
+<main class="ac-main">
+<header class="ac-header"><div><span class="ac-eyebrow">Conversation</span><h1 data-required="title">{{ content.title }}</h1></div><span class="ac-header-persona" data-required="assistant-name">{{ chat.header }}</span></header>
+<div class="ac-thread">
+{% if content.get('paragraphs') or content.get('fields') %}<section class="ac-context">{% for paragraph in content.get('paragraphs', []) %}<p data-required="paragraph-{{ loop.index }}">{{ paragraph }}</p>{% endfor %}{% for field in content.get('fields', []) %}<p data-required="field-{{ loop.index }}"><strong>{{ field.label }}</strong> {{ field.value }}</p>{% endfor %}</section>{% endif %}
+{% for message in chat.messages %}<article class="ac-message{% if message.outgoing %} ac-user{% else %} ac-assistant{% endif %}" data-required="message-{{ loop.index }}" data-message-id="{{ message.message_id }}">
+{% if not message.outgoing %}<span class="ac-assistant-mark" aria-hidden="true">✦</span>{% endif %}
+<div class="ac-message-body"><div class="ac-message-meta"><strong data-required="sender-{{ loop.index }}">{{ message.sender }}</strong><time data-required="time-{{ loop.index }}" title="{{ message.datetime_label if (presentation_policy_version | default(1)) == 2 else message.timestamp }}">{{ message.time }}</time></div><p data-required="text-{{ loop.index }}">{{ message.text }}</p></div>
+</article>{% endfor %}
+</div>
+<div class="ac-composer"><div class="ac-compose-box"><span class="ac-compose-plus" aria-hidden="true">＋</span><span>Message {{ chat.header }}</span><span class="ac-send" aria-hidden="true">↑</span></div><div class="ac-compose-hint">Enter to send · Shift + Enter for a new line</div></div>
+</main>
+</div>
+{% endblock %}

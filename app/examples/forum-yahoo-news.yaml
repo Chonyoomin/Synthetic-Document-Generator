@@ -1,0 +1,5 @@
+category: forum
+platform: yahoo_news_comments
+prompt: Create Yahoo News comments under a concise invented article about a community reading alcove, with an invented publication source and a comment reply.
+visual_parameters:
+  surface: desktop_web

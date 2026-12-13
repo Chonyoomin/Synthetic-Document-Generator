@@ -1,0 +1,32 @@
+{% macro summaries(visuals) %}
+{% if visuals.metrics %}
+<table class="summary-cards" role="presentation"><tbody>
+{% for row in visuals.metrics | batch(3) %}<tr>
+{% for metric in row %}<td><div class="metric-label">{{ metric.label }}</div><div class="metric-value">{{ metric.value }} <small>{{ metric.unit }}</small></div><div class="metric-detail">{{ metric.detail }}</div></td>{% endfor %}
+</tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endmacro %}
+
+{% macro data_tables(content) %}
+{% for table in content.tables %}
+<section class="data-section">
+<h2>{{ table.title }}</h2>
+<table class="data-table">
+<thead><tr>{% for column in table.columns %}<th scope="col">{{ column.label }}{% if column.unit %}<small>({{ column.unit }})</small>{% endif %}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in table.rows %}<tr>{% for value in row %}<td class="{{ table.columns[loop.index0].kind }}">{{ value | cell_value }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table>
+</section>
+{% endfor %}
+{% endmacro %}
+
+{% macro charts(visuals) %}
+{% for chart in visuals.charts %}
+<figure class="chart"><h2>{{ chart.title }}</h2><div class="chart-graphic">{{ chart.svg | safe }}</div><figcaption>Source table: {{ chart.source }}. Missing values are omitted from the graph.</figcaption></figure>
+{% endfor %}
+{% endmacro %}
+
+{% macro introduction(content) %}
+{% for paragraph in content.paragraphs %}<p class="analysis-note">{{ paragraph }}</p>{% endfor %}
+{% if content.fields %}<dl class="analysis-fields">{% for field in content.fields %}<dt>{{ field.label }}</dt><dd>{{ field.value }}</dd>{% endfor %}</dl>{% endif %}
+{% endmacro %}

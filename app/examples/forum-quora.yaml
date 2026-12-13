@@ -1,0 +1,5 @@
+category: forum
+platform: quora
+prompt: Create a concise Quora question about organizing a reading room, with two responsive answers and a short reply.
+visual_parameters:
+  surface: desktop_web

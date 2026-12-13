@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="platform-x theme-{{ theme }}">
+<div class="x-shell">
+<div class="x-status">{{ phone_clock if time_context else '9:41' }} <span>▂▄▆ ◕ ▰</span></div>
+<header class="x-appbar"><span>‹</span><strong>Post</strong><span>⋯</span></header>
+<main class="x-main">
+<article class="x-post"><div class="x-author"><span class="x-avatar">{{ presentation.author[:1] | upper }}</span><div><b>{{ presentation.author }}</b><small>{{ presentation.handle }}</small></div><span>⋯</span></div>
+<div class="x-body">{% if presentation.context != 'Post' %}<div class="x-context">{{ presentation.context }}</div>{% endif %}<h1>{{ content.title }}</h1>{% for paragraph in content.get('paragraphs', []) %}<p>{{ paragraph }}</p>{% endfor %}{% for field in content.get('fields', []) if not (field.get('label', '') | lower in ['context', 'community', 'channel'] and field.get('value', '') == presentation.context) %}<div class="x-detail"><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></div>{% endfor %}</div>
+<div class="x-post-time">{{ presentation.time }} · {{ presentation.views }} views</div>
+<div class="x-engagement"><span>♡ {{ presentation.likes }}</span><span>▢ {{ presentation.comments }}</span><span>⇄ {{ presentation.shares }}</span></div>
+<div class="x-action-icons"><span>▢</span><span>⇄</span><span>♡</span><span>↗</span></div>
+</article>
+<section class="x-replies">{% for item in presentation.thread %}<article class="x-reply depth-{{ item.depth if item.depth < 4 else 4 }}"><span class="x-avatar">{{ item.sender[:1] | upper }}</span><div class="x-reply-body"><div class="x-reply-meta"><b>{{ item.sender }}</b><span>{{ item.handle }} · {{ item.time }}</span></div><p>{{ item.text }}</p><small>▢ &nbsp;⇄ &nbsp;♡ {{ item.likes }} &nbsp;↗</small></div></article>{% endfor %}</section>
+</main>
+<nav class="x-nav"><span>⌂</span><span>⌕</span><span>♢</span><span>✉</span></nav>
+</div>
+</body>
+</html>

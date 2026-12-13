@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="insurance-layout theme-{{ theme }}">
+<header class="policy-header"><div><strong>Coverage Office</strong><small>Insurance document</small></div><span>FILE COPY</span></header>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<div class="policy-banner">SYNTHETIC FICTIONAL DOCUMENT · NOT A REAL POLICY OR CLAIM</div>{% endif %}
+<main>
+<div class="policy-kicker">{{ platform | replace('_', ' ') | title }}</div>
+<h1>{{ content.title }}</h1>
+{% if content.get('fields', []) %}<section class="policy-summary"><h2>Policy and claim details</h2><div class="policy-grid">{% for field in content.get('fields', []) %}<div><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></div>{% endfor %}</div></section>{% endif %}
+{% if content.get('paragraphs', []) %}<section class="policy-body"><h2>Summary</h2>{% for paragraph in content.get('paragraphs', []) %}<p>{{ paragraph }}</p>{% endfor %}</section>{% endif %}
+{% for message in content.get('messages', []) %}<section class="policy-entry"><b>{{ message.get('sender', 'Representative') }}</b><span>{{ format_time(message.get('timestamp', ''), 'datetime') if time_context and message.get('timestamp', '') else message.get('timestamp', '') }}</span><p>{{ message.get('text', '') }}</p></section>{% endfor %}
+</main>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<footer>FICTIONAL SAMPLE · {{ content.title }}</footer>{% endif %}
+</body>
+</html>

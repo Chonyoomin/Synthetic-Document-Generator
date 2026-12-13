@@ -1,0 +1,13 @@
+category: forum
+platform: generic_forum
+prompt: Create a discussion about organizing an invented reading room.
+output_formats: [html, png]
+target_words: 100
+activity_counts:
+  thread_entries: {minimum: 2, maximum: 2}
+  replies: {minimum: 1, maximum: 1}
+visual_parameters:
+  surface: desktop_web
+  width: 1440
+  height: 900
+  theme: light

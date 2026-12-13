@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="financial-layout theme-{{ theme }}">
+<header class="finance-header"><div><strong>Finance Office</strong><small>Financial document</small></div><span>RECORD COPY</span></header>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<div class="finance-banner">SYNTHETIC FICTIONAL DOCUMENT · NOT A REAL INVOICE OR RECEIPT</div>{% endif %}
+<main>
+<div class="finance-kicker">{{ platform | replace('_', ' ') | title }}</div>
+<h1>{{ content.title }}</h1>
+{% if content.get('fields', []) %}<section class="finance-fields">{% for field in content.get('fields', []) %}<div><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></div>{% endfor %}</section>{% endif %}
+{% if content.get('line_items', []) %}
+<table class="line-items"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>
+{% set summary = namespace(total=0) %}
+{% for item in content.get('line_items', []) %}
+{% set summary.total = summary.total + item.get('total', 0) %}
+<tr><td>{{ item.get('description', '') }}</td><td>{{ item.get('quantity', '') }}</td><td>{{ '%.2f' | format(item.get('unit_price', 0)) }}</td><td>{{ '%.2f' | format(item.get('total', 0)) }}</td></tr>
+{% endfor %}
+</tbody><tfoot><tr><th colspan="3">Total</th><td>{{ '%.2f' | format(summary.total) }}</td></tr></tfoot></table>
+{% endif %}
+{% for paragraph in content.get('paragraphs', []) %}<p>{{ paragraph }}</p>{% endfor %}
+{% for message in content.get('messages', []) %}<section class="finance-note"><b>{{ message.get('sender', 'Representative') }}</b><span>{{ format_time(message.get('timestamp', ''), 'datetime') if time_context and message.get('timestamp', '') else message.get('timestamp', '') }}</span><p>{{ message.get('text', '') }}</p></section>{% endfor %}
+</main>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<footer>FICTIONAL SAMPLE · {{ content.title }}</footer>{% endif %}
+</body>
+</html>

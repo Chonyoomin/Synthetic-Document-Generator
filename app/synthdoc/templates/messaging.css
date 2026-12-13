@@ -1,0 +1,124 @@
+body.messaging-layout { font: 15px/1.35 -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+.messaging-layout .chat-shell { width: 100%; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.messaging-layout .system-status { height: 45px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 12px 24px 5px; font-size: 14px; }
+.messaging-layout .system-signals { display: flex; align-items: center; gap: 5px; height: 14px; color: inherit; line-height: 0; }
+.messaging-layout .system-signals svg { display: block; height: 14px; flex: none; }
+.messaging-layout .status-cellular { width: 20px; }
+.messaging-layout .status-wifi { width: 18px; }
+.messaging-layout .status-battery { width: 27px; }
+.messaging-layout .chat-header { height: 67px; flex: none; display: flex; align-items: center; gap: 9px; padding: 6px 15px; font-size: 15px; }
+.messaging-layout .chat-back { font-size: 35px; font-weight: 200; line-height: .8; width: 25px; }
+.messaging-layout .chat-avatar, .messaging-layout .discord-avatar { display: flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; font-weight: 600; }
+.messaging-layout .chat-avatar { width: 39px; height: 39px; background: #a5b0be; color: white; font-size: 19px; }
+.messaging-layout .chat-identity { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.messaging-layout .chat-identity strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px; }
+.messaging-layout .chat-identity small { font-size: 11px; font-weight: 400; }
+.messaging-layout .chat-actions { display: flex; align-items: center; gap: 15px; font-size: 24px; line-height: 1; }
+.messaging-layout .chat-actions svg { display: block; width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.messaging-layout .chat-more circle { fill: currentColor; stroke: none; }
+.messaging-layout .chat-thread { flex: 1; min-height: 0; padding: 13px 12px 12px; }
+.messaging-layout .chat-date { margin: 3px auto 18px; text-align: center; font-size: 12px; font-weight: 600; }
+.messaging-layout .chat-line { width: fit-content; max-width: 79%; padding: 9px 12px 6px; margin: 0 0 10px; border-radius: 19px; break-inside: avoid; }
+.messaging-layout .chat-line.outgoing { margin-left: auto; }
+.messaging-layout .chat-line p { margin: 0; line-height: 1.35; }
+.messaging-layout .chat-sender { display: block; margin-bottom: 3px; font-size: 11px; }
+.messaging-layout .chat-line time { display: block; text-align: right; font-size: 10px; margin-top: 3px; }
+.messaging-layout .read-ticks { margin-left: 4px; font-size: 12px; letter-spacing: -5px; padding-right: 4px; }
+.messaging-layout .chat-compose { min-height: 44px; flex: none; display: flex; align-items: center; gap: 10px; margin: 0 10px 10px; font-size: 16px; }
+.messaging-layout .compose-add { font-size: 27px; line-height: 1; }
+.messaging-layout .compose-field { min-width: 0; flex: 1; padding: 10px 13px; border-radius: 23px; font-size: 14px; }
+.messaging-layout .compose-actions { display: flex; gap: 12px; align-items: center; }
+.messaging-layout .compose-actions svg { display: block; width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.messaging-layout .home-indicator { width: 135px; height: 5px; flex: none; border-radius: 4px; margin: 3px auto 8px; }
+.messaging-layout footer { text-align: center; font-size: 10px; padding: 5px; }
+
+.messaging-layout.platform-imessage .chat-shell { background: #000; color: #f5f5f7; }
+.messaging-layout.platform-imessage .system-status, .messaging-layout.platform-imessage .chat-header, .messaging-layout.platform-imessage .chat-compose { background: #000; }
+.messaging-layout.platform-imessage .chat-header { height: 94px; flex-direction: column; justify-content: center; gap: 3px; position: relative; border-bottom: 1px solid #303035; }
+.messaging-layout.platform-imessage .chat-back { position: absolute; left: 17px; top: 28px; color: #0a84ff; }
+.messaging-layout.platform-imessage .chat-avatar { width: 47px; height: 47px; background: linear-gradient(150deg, #b8b8c0, #65666f); font-size: 22px; }
+.messaging-layout.platform-imessage .chat-identity { flex: none; flex-direction: row; gap: 2px; align-items: center; }
+.messaging-layout.platform-imessage .chat-identity strong { font-size: 12px; font-weight: 500; }
+.messaging-layout.platform-imessage .chat-identity:after { content: '›'; color: #93939b; }
+.messaging-layout.platform-imessage .chat-actions { position: absolute; right: 15px; top: 32px; color: #0a84ff; }
+.messaging-layout.platform-imessage .chat-phone, .messaging-layout.platform-imessage .chat-more { display: none; }
+.messaging-layout.platform-imessage .chat-date { color: #8e8e93; }
+.messaging-layout.platform-imessage .chat-line { box-shadow: none; }
+.messaging-layout.platform-imessage .chat-line.incoming { background: #3a3a3c; color: white; border-bottom-left-radius: 5px; }
+.messaging-layout.platform-imessage .chat-line.outgoing { background: #0b84ff; color: white; border-bottom-right-radius: 5px; }
+.messaging-layout.platform-imessage .chat-line time { display: none; }
+.messaging-layout.platform-imessage .compose-add { background: #8e8e93; color: #000; width: 28px; height: 28px; border-radius: 50%; text-align: center; font-size: 23px; }
+.messaging-layout.platform-imessage .compose-field { border: 1px solid #55555b; color: #929299; }
+.messaging-layout.platform-imessage .compose-actions { color: #aaaab0; }
+.messaging-layout.platform-imessage .home-indicator { background: white; }
+
+.messaging-layout.platform-whatsapp .chat-shell { background: #e9e4dc; color: #111b21; }
+.messaging-layout.platform-whatsapp .system-status, .messaging-layout.platform-whatsapp .chat-header { background: #f7f8fa; }
+.messaging-layout.platform-whatsapp .chat-header { border-bottom: 1px solid #d9e0e5; }
+.messaging-layout.platform-whatsapp .chat-back, .messaging-layout.platform-whatsapp .chat-actions { color: #168873; }
+.messaging-layout.platform-whatsapp .chat-identity small { color: #748388; }
+.messaging-layout.platform-whatsapp .chat-thread { background-image: radial-gradient(#d8d1c8 1px, transparent 1px); background-size: 30px 30px; }
+.messaging-layout.platform-whatsapp .chat-date { width: fit-content; padding: 5px 10px; border-radius: 5px; background: #f6f6f1; color: #727e81; font-weight: 400; box-shadow: 0 1px 2px #b9b5af; }
+.messaging-layout.platform-whatsapp .chat-line { border-radius: 8px; box-shadow: 0 1px 2px #c5c0ba; }
+.messaging-layout.platform-whatsapp .chat-line.incoming { background: #fff; color: #111b21; }
+.messaging-layout.platform-whatsapp .chat-line.outgoing { background: #d9fdd3; color: #111b21; }
+.messaging-layout.platform-whatsapp .chat-line time { color: #788680; }
+.messaging-layout.platform-whatsapp .read-ticks { color: #53b9d1; }
+.messaging-layout.platform-whatsapp .chat-compose { margin-bottom: 8px; color: #60777a; }
+.messaging-layout.platform-whatsapp .compose-add { color: #168873; }
+.messaging-layout.platform-whatsapp .compose-field { background: white; color: #829094; }
+.messaging-layout.platform-whatsapp .home-indicator { background: #172327; }
+
+.messaging-layout.platform-telegram .chat-shell { background: #17232e; color: #e9f0f4; }
+.messaging-layout.platform-telegram .chat-compose { background: #17232e; }
+.messaging-layout.platform-telegram .system-status, .messaging-layout.platform-telegram .chat-header { background: #1e2b36; }
+.messaging-layout.platform-telegram .chat-header { border-bottom: 1px solid #2c3a45; }
+.messaging-layout.platform-telegram .chat-back, .messaging-layout.platform-telegram .chat-actions { color: #79b4dc; }
+.messaging-layout.platform-telegram .chat-avatar { background: linear-gradient(135deg, #4ca8d8, #3c79a8); }
+.messaging-layout.platform-telegram .chat-identity small { color: #83b7d2; }
+.messaging-layout.platform-telegram .chat-thread { background-image: radial-gradient(#253544 1px, transparent 1px); background-size: 26px 26px; }
+.messaging-layout.platform-telegram .chat-date { width: fit-content; border-radius: 12px; padding: 4px 10px; background: #2f4655; color: #d2dfe4; }
+.messaging-layout.platform-telegram .chat-line { border-radius: 14px; box-shadow: none; }
+.messaging-layout.platform-telegram .chat-line.incoming { background: #263746; color: #f0f4f5; border-bottom-left-radius: 4px; }
+.messaging-layout.platform-telegram .chat-line.outgoing { background: #386877; color: white; border-bottom-right-radius: 4px; }
+.messaging-layout.platform-telegram .chat-line time { color: #abc5ce; }
+.messaging-layout.platform-telegram .read-ticks { color: #8ad6df; }
+.messaging-layout.platform-telegram .compose-field { background: #243642; color: #aebdc4; }
+.messaging-layout.platform-telegram .compose-add, .messaging-layout.platform-telegram .compose-actions { color: #80b7d7; }
+.messaging-layout.platform-telegram .home-indicator { background: #d8e0e4; }
+
+.messaging-layout.platform-messenger .chat-shell { background: #fff; color: #17202a; }
+.messaging-layout.platform-messenger .chat-header { border-bottom: 1px solid #eff0f3; }
+.messaging-layout.platform-messenger .chat-back, .messaging-layout.platform-messenger .chat-actions, .messaging-layout.platform-messenger .compose-add, .messaging-layout.platform-messenger .compose-actions { color: #0084ff; }
+.messaging-layout.platform-messenger .chat-avatar { background: linear-gradient(135deg, #9f77d9, #eb90ab); }
+.messaging-layout.platform-messenger .chat-date { color: #8f97a0; font-weight: 400; }
+.messaging-layout.platform-messenger .chat-line { box-shadow: none; border-radius: 18px; }
+.messaging-layout.platform-messenger .chat-line.incoming { background: #f0f0f0; color: #101317; border-bottom-left-radius: 5px; }
+.messaging-layout.platform-messenger .chat-line.outgoing { background: linear-gradient(140deg, #0084ff, #6659dc); color: white; border-bottom-right-radius: 5px; }
+.messaging-layout.platform-messenger .chat-line time { display: none; }
+.messaging-layout.platform-messenger .compose-field { background: #f1f2f4; color: #858d96; }
+.messaging-layout.platform-messenger .home-indicator { background: #171717; }
+
+.messaging-layout.platform-discord .chat-shell { background: #313338; color: #f2f3f5; }
+.messaging-layout.platform-discord .chat-compose { background: #313338; }
+.messaging-layout.platform-discord .system-status, .messaging-layout.platform-discord .chat-header { background: #2b2d31; }
+.messaging-layout.platform-discord .chat-header { border-bottom: 1px solid #232428; }
+.messaging-layout.platform-discord .chat-back { color: #b9bbbe; }
+.messaging-layout.platform-discord .chat-avatar { background: #5865f2; }
+.messaging-layout.platform-discord .chat-identity small { color: #b6b9c1; }
+.messaging-layout.platform-discord .chat-actions { color: #dbdee1; }
+.messaging-layout.platform-discord .chat-video { display: none; }
+.messaging-layout.platform-discord .chat-thread { padding: 16px 14px; }
+.messaging-layout.platform-discord .discord-message { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
+.messaging-layout.platform-discord .discord-avatar { width: 37px; height: 37px; background: #4e65a9; color: white; font-size: 17px; }
+.messaging-layout.platform-discord .discord-message:nth-child(even) .discord-avatar { background: #8b5c89; }
+.messaging-layout.platform-discord .discord-body { min-width: 0; flex: 1; }
+.messaging-layout.platform-discord .discord-meta { display: flex; align-items: baseline; gap: 7px; }
+.messaging-layout.platform-discord .discord-meta strong { color: #e2c17a; font-size: 14px; }
+.messaging-layout.platform-discord .discord-meta time { color: #979ba4; font-size: 10px; }
+.messaging-layout.platform-discord .discord-message p { margin: 2px 0 0; font-size: 14px; line-height: 1.38; }
+.messaging-layout.platform-discord .chat-compose { margin-bottom: 9px; }
+.messaging-layout.platform-discord .compose-add { border-radius: 50%; width: 28px; height: 28px; background: #b5bac1; color: #2b2d31; text-align: center; font-size: 22px; }
+.messaging-layout.platform-discord .compose-field { background: #383a40; color: #a4a7ae; }
+.messaging-layout.platform-discord .compose-actions { color: #b6bac2; }
+.messaging-layout.platform-discord .home-indicator { background: #f2f3f5; }

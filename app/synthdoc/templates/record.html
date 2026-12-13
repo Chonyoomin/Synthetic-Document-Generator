@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="record-layout record-{{ record.kind }} theme-{{ theme }}">
+<header class="record-header"><div><strong>{{ record.heading }}</strong><span>{{ 'Clinical record' if category == 'medical' else 'Incident record' if category == 'legal' else 'Case record' }}</span></div><span>{{ record.kind | replace('_', ' ') | upper }}</span></header>
+<main>
+<h1>{{ content.title }}</h1>
+{% for group in record.groups %}{% if group.fields %}<section class="record-block"><h2>{{ group.title }}</h2><div class="record-grid{% if group.wide %} record-grid-wide{% endif %}">{% for field in group.fields %}<div class="record-field"><b>{{ field.label | replace('_', ' ') }}</b><span>{% set date_field = field.label | lower | replace(' ', '_') %}{{ format_time(field.value, 'datetime') if time_context and date_field in ('date', 'collected_at', 'resulted_at', 'reported_at', 'occurred_at', 'started_at', 'recorded_at') else field.value }}</span></div>{% endfor %}</div></section>{% endif %}{% endfor %}
+{% if record.paragraphs %}<section class="record-block"><h2>{{ record.narrative_heading }}</h2>{% for paragraph in record.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</section>{% endif %}
+{% if record.messages %}<section class="record-block"><h2>{{ 'Interview entries' if record.kind == 'interview_record' else 'Entries' }}</h2>{% for message in record.messages %}<div class="record-entry"><div><strong>{{ message.sender }}</strong><time>{{ format_time(message.timestamp, 'datetime') if time_context and message.timestamp else message.timestamp }}</time></div><p>{{ message.text }}</p></div>{% endfor %}</section>{% endif %}
+{% for table in record.tables %}<section class="record-block{% if record.kind == 'police_report' and table.table_id in ('timeline', 'custody') and table.rows | length > 8 %} record-page-break{% endif %}"><h2>{{ table.title }}</h2><table class="record-table-{{ table.table_id }}"><thead><tr>{% for column in table.columns %}<th>{{ column.label }}{% if column.get('unit') %} ({{ column.unit }}){% endif %}</th>{% endfor %}</tr></thead><tbody>{% for row in table.rows %}<tr>{% for value in row %}<td>{{ format_time(value, 'datetime') if time_context and value is not none and table.columns[loop.index0].key == 'timestamp' else (value if value is not none else '') }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></section>{% endfor %}
+</main>
+</body>
+</html>

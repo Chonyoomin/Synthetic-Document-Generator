@@ -1,0 +1,32 @@
+@page { size: A4; margin: 16mm 17mm; }
+body.record-layout { color: #1f2933; font: 10pt/1.48 Arial, sans-serif; }
+.record-header { padding: 0 0 11px; border-bottom: 2px solid #34495e; display: flex; justify-content: space-between; align-items: end; }
+.record-header div { display: flex; flex-direction: column; gap: 2px; }
+.record-header strong { font-size: 14pt; letter-spacing: .01em; }
+.record-header span { color: #586a79; font-size: 8pt; letter-spacing: .08em; }
+.record-header > span { font-weight: 700; }
+.record-layout main { padding: 19px 0 0; }
+.record-layout h1 { font-size: 18pt; margin: 0 0 17px; line-height: 1.2; }
+.record-block { margin: 0 0 18px; }
+.record-block h2 { color: #34495e; border-bottom: 1px solid #b7c4cd; font-size: 10pt; text-transform: uppercase; letter-spacing: .06em; padding: 0 0 5px; margin: 0 0 10px; }
+.record-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+.record-grid-wide { grid-template-columns: 1fr; }
+.record-field { display: flex; flex-direction: column; break-inside: avoid; }
+.record-field b { color: #627382; font-size: 7.7pt; text-transform: uppercase; letter-spacing: .04em; }
+.record-field span { overflow-wrap: anywhere; }
+.record-block p { margin: 0 0 9px; white-space: pre-wrap; }
+.record-entry { border-left: 2px solid #b7c4cd; padding: 0 0 0 10px; margin: 0 0 12px; break-inside: avoid; }
+.record-entry div { display: flex; justify-content: space-between; gap: 10px; }
+.record-entry time { color: #627382; font-size: 8pt; }
+.record-entry p { margin: 3px 0 0; }
+.record-block table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.5pt; }
+.record-block th, .record-block td { border: 1px solid #cad3db; padding: 6px 7px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.record-block th { background: #eff3f5; font-weight: 700; }
+.record-block tr { break-inside: avoid; }
+.record-block thead { display: table-header-group; }
+.record-page-break { break-before: page; }
+.record-police_report .record-table-custody { table-layout: auto; font-size: 7.8pt; }
+.record-police_report .record-table-custody td:nth-child(2) { white-space: nowrap; font-size: 7pt; }
+.record-clinical_note .record-header, .record-progress_note .record-header, .record-laboratory_report .record-header, .record-test_result .record-header { border-color: #286c70; }
+.record-clinical_note h2, .record-progress_note h2, .record-laboratory_report h2, .record-test_result h2 { color: #286c70; }
+.record-evidence_log .record-block table { font-size: 7.9pt; }

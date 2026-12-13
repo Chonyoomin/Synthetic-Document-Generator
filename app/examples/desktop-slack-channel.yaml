@@ -1,0 +1,13 @@
+request_version: 1
+category: messaging
+platform: slack
+prompt: Invent six concise messages between two people in the reading-room channel of the Alder Archive Circle workspace, arranging an archive visit. Preserve reading-room as a Channel field and Alder Archive Circle as a Workspace field.
+participants: {minimum: 2, maximum: 2}
+message_count: {minimum: 6, maximum: 6}
+target_words: 100
+output_formats: [png]
+visual_parameters:
+  surface: desktop_app
+  width: 1280
+  height: 800
+  theme: light

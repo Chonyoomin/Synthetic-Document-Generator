@@ -1,0 +1,13 @@
+request_version: 2
+presentation_policy_version: 2
+category: social_media
+platform: dating_profile
+prompt: Create a concise dating profile discovery screen for an invented adult member of an invented private community. Include an invented name, age, occupation, location, and a short bio.
+output_formats: [png]
+avatar_style: portrait
+image_generation: true
+visual_parameters:
+  surface: mobile
+  device_profile: iphone_island
+  theme: light
+  profile_pictures: true

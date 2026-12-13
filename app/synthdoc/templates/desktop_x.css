@@ -1,0 +1,30 @@
+.ds-x{--ds-bg:#fff;--ds-accent:#176db3}
+.ds-x .ds-main{grid-template-columns:252px minmax(0,1fr) 320px}
+.x-navigation{padding:13px 22px}
+.x-brand{margin:0 10px 8px;font-size:31px;line-height:1}
+.x-navigation .ds-sidebar-item{margin:3px 0;padding:12px 11px;border-radius:24px;font-size:17px}
+.x-compose-button{margin:18px 5px;padding:10px 20px;border-radius:24px;background:#1d9bf0;color:#fff;text-align:center;font-weight:700;font-size:15px}
+.x-content{max-width:750px;width:100%;margin:0 auto;padding:0;border-left:1px solid var(--ds-line);border-right:1px solid var(--ds-line)}
+.x-column-title{padding:14px 22px;border-bottom:1px solid var(--ds-line);font-size:18px;font-weight:700}
+.x-post{padding:17px 22px 0;border-bottom:1px solid var(--ds-line)}
+.x-post-author{display:flex;align-items:center;gap:11px}
+.x-post-author>div{display:flex;flex:1;flex-direction:column;min-width:0}
+.x-post-author>div span{color:var(--ds-muted);font-size:11px}
+.x-post-author>span:last-child{color:var(--ds-muted);font-size:18px}
+.x-post-body{padding:11px 0 5px;overflow-wrap:anywhere}
+.x-context{margin-bottom:4px;color:var(--ds-muted);font-size:11px}
+.x-post-body h1{margin:0 0 9px;font-size:20px;font-weight:650}
+.x-post-body p{margin:0 0 10px;white-space:pre-wrap}
+.x-post-time{padding:12px 0;color:var(--ds-muted);font-size:11px}
+.x-engagement{display:flex;flex-wrap:wrap;gap:15px;padding:12px 0;border-top:1px solid var(--ds-line);border-bottom:1px solid var(--ds-line);font-size:11px}
+.x-actions{padding:13px 0;color:var(--ds-muted);font-size:16px}
+.x-reply-label{padding:13px 22px;border-bottom:1px solid var(--ds-line);font-weight:700}
+.x-replies{padding:0 22px}
+.x-replying{margin-top:3px;color:var(--ds-accent);font-size:11px}
+.x-rightbar{border:0;padding-top:15px}
+.x-search{margin-bottom:17px;padding:10px 16px;border-radius:21px;background:var(--ds-subtle);color:var(--ds-muted)}
+.x-rightbar .ds-right-card{background:var(--ds-subtle);border:0}
+.x-right-row{padding:10px 0;border-top:1px solid var(--ds-line)}
+.desktop-layout.theme-dark .ds-x .x-compose-button{background:#2378b5}
+@media(max-width:1320px){.ds-x .ds-main{grid-template-columns:205px minmax(0,1fr) 245px}.x-navigation{padding:13px}.x-post{padding:13px 18px 0}.x-replies{padding:0 18px}}
+@media(max-height:850px){.x-column-title{padding:10px 22px}.x-post-time{padding:8px 0}.x-engagement{padding:8px 0}.x-actions{padding:6px 0}.x-reply-label{padding:8px 22px}.x-replies .ds-comment{padding:4px 0}}

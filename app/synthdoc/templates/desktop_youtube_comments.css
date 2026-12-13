@@ -1,0 +1,31 @@
+.ds-youtube-comments{--ds-bg:#fff;--ds-accent:#e62117}
+.ds-youtube-comments .ds-main{grid-template-columns:190px minmax(0,1fr) 245px}
+.yt-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:21px;border-radius:6px;background:#f00;color:#fff;font-size:12px}
+.yt-navigation{padding:15px 11px}
+.yt-navigation .ds-sidebar-item{padding:9px 12px}
+.yt-nav-rule{height:1px;margin:12px 4px;background:var(--ds-line)}
+.yt-content{max-width:920px;width:100%;margin:0 auto;padding:14px 22px}
+.yt-video{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:16px;align-items:start}
+.yt-video .ds-media-placeholder{grid-column:1;grid-row:1/5;align-self:start;height:170px;min-height:0;border-radius:9px}
+.yt-video h1{grid-column:2;margin:0 0 7px;font-size:21px}
+.yt-video-line{display:flex;align-items:center;gap:10px}
+.yt-video-line,.yt-video-stats,.yt-description{grid-column:2}
+.yt-video-line>div{display:flex;flex:1;flex-direction:column;min-width:0}
+.yt-video-line>div small{color:var(--ds-muted);font-size:11px}
+.yt-video-controls{padding:6px 11px;border-radius:18px;background:var(--ds-subtle);font-size:11px;white-space:nowrap}
+.yt-video-stats{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0;padding:7px 0;border-top:1px solid var(--ds-line);color:var(--ds-muted);font-size:11px}
+.yt-description{padding:11px 14px;border-radius:10px;background:var(--ds-subtle)}
+.yt-description p{margin:0 0 6px;white-space:pre-wrap}
+.yt-description .ds-field{padding:4px 0}
+.yt-content .ds-section-heading{margin:15px 0 6px}
+.yt-content .ds-section-heading span:first-child{color:var(--ds-text);font-size:15px;font-weight:700}
+.yt-comments .ds-comment{padding:8px 0}
+.yt-comments .ds-comment-body p{margin:3px 0 4px}
+.yt-replying{margin-top:2px;color:var(--ds-accent);font-size:10px}
+.yt-rightbar{border:0;padding-top:16px}
+.yt-next-heading{margin:4px 0 14px;font-weight:700}
+.yt-next-row{display:flex;gap:10px;margin:0 0 14px;font-size:11px}
+.yt-next-row>span{display:flex;align-items:center;justify-content:center;width:93px;height:52px;border-radius:5px;background:#222833;color:#fff}
+.yt-next-row>div{display:flex;flex-direction:column;font-weight:700}
+.yt-next-row small{margin-top:4px;color:var(--ds-muted);font-weight:400}
+@media(max-width:1320px){.ds-youtube-comments .ds-main{grid-template-columns:165px minmax(0,1fr) 210px}.yt-content{padding:12px 16px}.yt-video{grid-template-columns:260px minmax(0,1fr)}.yt-video .ds-media-placeholder{height:147px}.yt-next-row>span{width:70px;height:43px}}

@@ -1,0 +1,90 @@
+.mail-app{--mail-accent:#2563a6;--mail-accent-soft:#e9f1fb;--mail-surface:#fff;--mail-sidebar:#f4f7fb;--mail-line:#e4e8ef;--mail-muted:#566376;display:flex;flex:1;flex-direction:column;min-height:0;background:var(--mail-surface);color:#202936;font:13px/1.4 Arial,sans-serif}
+.mail-service-bar{display:flex;align-items:center;gap:28px;min-height:60px;padding:0 24px;border-bottom:1px solid var(--mail-line);background:var(--mail-sidebar)}
+.mail-brand{display:flex;align-items:center;gap:8px;min-width:206px;font-size:19px;letter-spacing:-.4px;white-space:nowrap}
+.mail-search{flex:1;max-width:650px;padding:9px 16px;border-radius:9px;background:#e9edf3;color:#5f6b7d}
+.mail-bar-actions{margin-left:auto;white-space:nowrap;color:#586477;font-size:18px}
+.mail-menu{color:#526078;white-space:nowrap}
+.mail-workspace{display:grid;grid-template-columns:215px 310px minmax(0,1fr);flex:1;min-height:0}
+.mail-folders{padding:18px 12px 12px;background:var(--mail-sidebar);border-right:1px solid var(--mail-line)}
+.mail-compose{display:inline-block;margin:3px 0 23px 8px;padding:12px 22px;border-radius:14px;background:var(--mail-accent-soft);color:#193c61;font-weight:700}
+.mail-folder{display:flex;justify-content:space-between;align-items:center;margin:2px 0;padding:9px 15px;border-radius:18px;color:#546173;white-space:nowrap}
+.mail-folder-selected{background:var(--mail-accent-soft);color:#284f7d;font-weight:700}
+.mail-folder-title{margin:24px 16px 8px;color:var(--mail-muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.mail-list{min-width:0;border-right:1px solid var(--mail-line);background:var(--mail-surface)}
+.mail-list-heading{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 18px;border-bottom:1px solid var(--mail-line)}
+.mail-list-heading strong{font-size:17px}
+.mail-list-heading span{color:var(--mail-muted);font-size:11px}
+.mail-list-tabs{display:flex;gap:28px;align-items:center;min-height:42px;padding:0 18px;border-bottom:1px solid var(--mail-line);color:var(--mail-muted)}
+.mail-list-tabs b{align-self:stretch;display:flex;align-items:center;border-bottom:3px solid var(--mail-accent);color:var(--mail-accent)}
+.mail-list-row{padding:14px 17px 15px;border-bottom:1px solid var(--mail-line);overflow-wrap:anywhere}
+.mail-list-row-selected{background:var(--mail-accent-soft);border-left:3px solid var(--mail-accent);padding-left:14px}
+.mail-row-head{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.mail-row-head b{display:flex;align-items:center;gap:5px;font-size:13px}
+.mail-list-row:not(.mail-list-row-selected):not(.mail-list-row-unread) .mail-row-head b{font-weight:500}
+.mail-list-row-unread .mail-row-subject{font-weight:700}
+.mail-unread-dot{color:var(--mail-accent);font-size:9px;line-height:1}
+.mail-row-head time{flex-shrink:0;color:var(--mail-muted);font-size:10px}
+.mail-row-subject{margin-top:5px;font-weight:600;line-height:1.3}
+.mail-list-row p{margin:5px 0 0;color:var(--mail-muted);font-size:11px;line-height:1.35}
+.mail-reader{min-width:0;padding:0;background:var(--mail-surface)}
+.mail-reader-toolbar{display:flex;justify-content:space-between;align-items:center;height:50px;padding:0 28px;border-bottom:1px solid var(--mail-line);color:var(--mail-muted);font-size:16px}
+.mail-reader-scroll{padding:24px 36px 30px;overflow-wrap:anywhere}
+.mail-reader h1{margin:0 0 25px;font-size:24px;line-height:1.22;font-weight:600;letter-spacing:-.4px}
+.mail-message-head{display:flex;gap:13px;align-items:flex-start;padding-bottom:23px;border-bottom:1px solid var(--mail-line)}
+.mail-avatar{display:flex;align-items:center;justify-content:center;width:37px;height:37px;flex-shrink:0;border-radius:50%;background:#b7d2e9;color:#1c4464;font-weight:700;font-size:16px}
+.mail-sender{flex:1;min-width:0}
+.mail-sender strong{margin-right:6px}
+.mail-sender>span,.mail-recipients,.mail-message-head>time{color:var(--mail-muted);font-size:11px}
+.mail-recipients{margin-top:3px;overflow-wrap:anywhere}
+.mail-recipients span{display:inline}
+.mail-message-head>time{flex-shrink:0;margin-top:3px}
+.mail-body{padding:17px 0 5px;font-size:13px;line-height:1.55}
+.mail-body p{margin:0 0 14px;white-space:pre-wrap}
+.mail-body-field{display:flex;gap:12px;align-items:baseline;padding:6px 0}
+.mail-body-field b{min-width:115px}
+.mail-thread{margin-top:14px;padding-top:18px;border-top:1px solid var(--mail-line)}
+.mail-thread-label{margin-bottom:12px;color:var(--mail-muted);font-weight:700}
+.mail-thread-message{padding:12px 14px;margin-bottom:9px;border:1px solid var(--mail-line);border-radius:9px}
+.mail-thread-message>div{display:flex;gap:12px;align-items:baseline}
+.mail-thread-message time{color:var(--mail-muted);font-size:11px}
+.mail-thread-message p{margin:8px 0 0;white-space:pre-wrap}
+.mail-reply-actions{display:flex;gap:10px;margin-top:22px}
+.mail-reply-actions span{padding:7px 16px;border:1px solid var(--mail-line);border-radius:18px;color:var(--mail-muted)}
+.mail-gmail{--mail-accent:#1967d2;--mail-accent-soft:#dceaff;--mail-sidebar:#f6f8fc}
+.mail-gmail .mail-service-bar{min-height:68px}
+.mail-gmail .mail-brand{color:#56606b;font-size:21px}
+.mail-gmail .mail-search{background:#eaf1fb;border-radius:24px}
+.mail-outlook.mail-desktop_web{--mail-accent:#0969bd;--mail-accent-soft:#e8f2fb;--mail-sidebar:#f7f9fc}
+.outlook-web-bar{min-height:49px!important;background:#0067b8!important;color:#fff}
+.outlook-web-bar .mail-brand,.outlook-web-bar .mail-bar-actions{color:#fff}
+.outlook-web-bar .mail-search{background:#eaf3fc;color:#50657a;max-width:560px;padding:6px 14px}
+.mail-outlook.mail-desktop_app{--mail-accent:#0c6eb8;--mail-accent-soft:#e5f0f9;--mail-sidebar:#f5f7fa}
+.outlook-app-bar{min-height:71px;align-items:flex-start;padding-top:12px;background:#fff}
+.outlook-app-bar .mail-brand{min-width:120px;color:#0969b1}
+.outlook-app-bar .mail-menu{padding-top:4px}
+.mail-yahoo_mail{--mail-accent:#5c21ae;--mail-accent-soft:#eee7f9;--mail-sidebar:#faf8fd}
+.yahoo-bar{background:#5a1ba6;color:#fff}
+.yahoo-bar .mail-brand,.yahoo-bar .mail-bar-actions{color:#fff}
+.yahoo-bar .mail-brand b{font-size:23px;font-style:italic}
+.yahoo-bar .mail-search{background:#fff;color:#745c90}
+.mail-apple_mail{--mail-accent:#4c87c9;--mail-accent-soft:#e3effd;--mail-sidebar:#f3f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.apple-bar{min-height:54px;background:#e7eaee}
+.apple-bar .mail-brand{min-width:104px;font-size:17px}
+.mail-apple_mail .mail-folders{padding-top:27px}
+.mail-apple_mail .mail-compose{display:none}
+.mail-apple_mail .mail-list-tabs{display:none}
+.mail-apple_mail .mail-list-heading{background:#f7f8fa}
+.mail-apple_mail .mail-folder{border-radius:6px}
+.mail-apple_mail .mail-reader-toolbar{height:46px;background:#fafbfc}
+@media(max-width:1320px){.mail-workspace{grid-template-columns:180px 270px minmax(0,1fr)}.mail-brand{min-width:170px}.mail-reader-scroll{padding:20px 27px}.mail-reader h1{font-size:22px}.mail-service-bar{gap:18px}}
+.desktop-layout.theme-dark .mail-app{--mail-surface:#20252d;--mail-sidebar:#252b35;--mail-line:#394351;--mail-muted:#b5bfcd;--mail-accent-soft:#2b4058;color:#e9edf3}
+.desktop-layout.theme-dark .mail-service-bar,.desktop-layout.theme-dark .mail-list-heading,.desktop-layout.theme-dark .mail-reader-toolbar{border-color:var(--mail-line)}
+.desktop-layout.theme-dark .mail-search{background:#343e4c;color:#c3ccda}
+.desktop-layout.theme-dark .mail-compose,.desktop-layout.theme-dark .mail-folder-selected{color:#dceafb}
+.desktop-layout.theme-dark .mail-gmail .mail-brand{color:#e9edf3}
+.desktop-layout.theme-dark .mail-folder{color:#c3ccda}
+.desktop-layout.theme-dark .mail-list-tabs b{color:#8fc0f8}
+.desktop-layout.theme-dark .mail-avatar{background:#355879;color:#e5f2ff}
+.desktop-layout.theme-dark .outlook-web-bar{background:#174c79!important}
+.desktop-layout.theme-dark .yahoo-bar{background:#40216a}
+.desktop-layout.theme-dark .outlook-app-bar,.desktop-layout.theme-dark .apple-bar,.desktop-layout.theme-dark .mail-apple_mail .mail-list-heading,.desktop-layout.theme-dark .mail-apple_mail .mail-reader-toolbar{background:#2b323d}

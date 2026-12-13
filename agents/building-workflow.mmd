@@ -1,0 +1,10 @@
+flowchart LR
+    PRD["User-provided PRD"] --> I["Intake: ordered stages and next stage"]
+    I --> C["Coder: implement active stage"]
+    C --> R["Reviewer: check assigned requirements and evidence"]
+    R -- "failed; attempts remain" --> D["Documenter: save standing and issues"]
+    D -- "fix documented issues" --> C
+    R -- "passed" --> D
+    D -- "next planned stage" --> I
+    D -- "all stages passed and final standing saved" --> DONE["Complete"]
+    D -- "attempt limit reached" --> STOP["Stop; retain unresolved issues"]

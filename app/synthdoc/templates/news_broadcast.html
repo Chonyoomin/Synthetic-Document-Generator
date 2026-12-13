@@ -1,0 +1,3 @@
+{% extends 'news_base.html' %}{% import 'news_parts.html' as p %}{% block page %}
+<header class="broadcast-masthead"><div class="masthead"><strong data-required="publisher">{{ article.publisher }}</strong><span>Independent voices. Shared stories.</span></div></header><div class="section-bar">{{ p.nav() }}</div>
+<main class="broadcast-grid"><article>{{ p.heading(article) }}{{ p.body(article) }}</article><aside>{{ p.sponsor() }}{{ p.related(article,'Across the community') }}</aside></main>{% endblock %}

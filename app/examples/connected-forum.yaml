@@ -1,0 +1,11 @@
+category: forum
+platform: generic_forum
+prompt: Create two connected forum discussions about preparing a reading room, using invented participants and details.
+quantity: 2
+package_connected: true
+output_formats: [png]
+visual_parameters:
+  surface: desktop_web
+  width: 1440
+  height: 900
+  theme: light

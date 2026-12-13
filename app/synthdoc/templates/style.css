@@ -1,0 +1,12 @@
+@page {
+  size: A4;
+  margin: 22mm 21mm 23mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt sans-serif; color: #586473; }
+}
+body { font-family: Georgia, serif; font-size: 11pt; line-height: 1.6; color: #202a36; }
+h1 { font: bold 23pt/1.25 sans-serif; color: #17364c; margin: 6mm 0 9mm; overflow-wrap: anywhere; }
+p { margin: 0 0 4mm; orphans: 3; widows: 3; overflow-wrap: anywhere; }
+.marker { font: bold 8pt sans-serif; letter-spacing: 1pt; color: #497080; border-bottom: 1pt solid #c6d5dc; padding-bottom: 3mm; }
+.reference { font: 7pt/1.5 sans-serif; color: #687684; margin-top: 9mm; }
+.document { font-family: sans-serif; font-size: 10.5pt; }
+.document section { border-left: 2pt solid #d8e4e9; padding-left: 4mm; margin-bottom: 5mm; }

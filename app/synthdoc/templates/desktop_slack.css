@@ -1,0 +1,62 @@
+.ws-slack{--ws-bg:#fff;--ws-text:#242329;--ws-muted:#59636c;--ws-line:#d8dce1;--ws-purple:#4a154b;--ws-sidebar:#3b1643;--ws-sidebar-text:#e9dbe9;--ws-topic:#f8f7f9;display:flex;flex-direction:column;height:calc(100vh - 38px);min-height:0;background:var(--ws-bg);color:var(--ws-text);font:13px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.ws-slack-search{display:flex;align-items:center;justify-content:center;gap:26px;height:42px;flex:none;background:var(--ws-purple);color:#f4e9f4;font-size:12px}
+.ws-slack-search>div{width:min(54%,620px);padding:5px 14px;border-radius:6px;background:#6b3c70;color:#fff}
+.ws-slack-body{display:grid;grid-template-columns:68px 250px minmax(0,1fr);flex:1;min-height:0}
+.ws-slack-activity .ws-slack-body{grid-template-columns:62px 315px minmax(0,1fr)}
+.ws-slack-rail{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;background:#350d36;color:#e9dbe9}
+.ws-slack-workspace-icon,.ws-slack-self{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:#d9b6da;color:#350d36;font-size:17px;font-weight:800}
+.ws-slack-rail-item{display:flex;flex-direction:column;align-items:center;gap:1px;width:57px;padding:7px 2px;border-radius:9px;font-size:10px}
+.ws-slack-rail-item b{font-size:21px;line-height:1}
+.ws-slack-rail-active{background:#643268;color:#fff}
+.ws-slack-rail-spacer{flex:1}
+.ws-slack-self{border-radius:50%;background:#8fc8b2}
+.ws-slack-sidebar{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--ws-sidebar);color:var(--ws-sidebar-text)}
+.ws-slack-sidebar-title{display:flex;justify-content:space-between;align-items:center;min-height:55px;padding:0 17px;border-bottom:1px solid #ffffff25;font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.ws-slack-sidebar-title span{font-size:13px}
+.ws-slack-compose-link{padding:12px 18px;color:#f0e5ef}
+.ws-slack-sidebar-scroll{flex:1;min-height:0;overflow:auto}
+.ws-slack-sidebar-section{display:flex;justify-content:space-between;margin:14px 16px 7px;font-weight:700}
+.ws-slack-sidebar-row{display:flex;align-items:center;gap:8px;min-height:30px;padding:5px 17px;color:#eadbea;overflow-wrap:anywhere}
+.ws-slack-sidebar-selected{background:#77457b;color:#fff;font-weight:750}
+.ws-slack-sidebar-row i{margin-left:auto;color:#a9d0ff;font-size:8px;font-style:normal}
+.ws-slack-activity .ws-slack-activity-row{align-items:flex-start;min-height:0;padding:4px 10px;gap:6px}
+.ws-slack-activity .ws-slack-person-icon{width:21px;height:21px;flex:none}
+.ws-slack-activity-text{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 5px;flex:1;min-width:0}
+.ws-slack-activity-text strong{grid-column:1;color:inherit;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+.ws-slack-activity-text small{grid-column:1 / -1;grid-row:2;color:#e3d3e3;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+.ws-slack-activity-text time{grid-column:2;grid-row:1;color:#e3d3e3;font-size:11px;line-height:1.2;white-space:nowrap}
+.ws-slack-activity-row>b{align-self:flex-start;min-width:17px;padding:0 4px;border-radius:9px;background:#d6bfe4;color:#27152b;text-align:center;font-size:11px}
+.ws-slack-person-icon{display:flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:5px;background:#9cb9aa;color:#243727;font-size:11px;font-weight:700}
+.ws-slack-sidebar-foot{display:flex;justify-content:space-between;padding:12px 17px;border-top:1px solid #ffffff25}
+.ws-slack-sidebar-foot span{color:#8fdb9d}
+.ws-slack-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--ws-bg)}
+.ws-slack-conversation-header{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 22px;border-bottom:1px solid var(--ws-line)}
+.ws-slack-header-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:8px;background:#ece5ed;color:#59245d;font-size:18px;font-weight:800}
+.ws-slack-conversation-header>div:nth-child(2){display:flex;flex:1;flex-direction:column;min-width:0}
+.ws-slack-conversation-header strong{font-size:17px;overflow-wrap:anywhere}
+.ws-slack-conversation-header small{color:var(--ws-muted);font-size:11px}
+.ws-slack-conversation-header>span{color:var(--ws-muted);white-space:nowrap;font-size:16px}
+.ws-slack-thread{display:flex;flex:1;flex-direction:column;gap:3px;min-height:0;padding:14px 24px;overflow:auto}
+.ws-slack-topic{max-width:740px;margin-bottom:8px;padding:11px 14px;border:1px solid var(--ws-line);border-radius:7px;background:var(--ws-topic);overflow-wrap:anywhere}
+.ws-slack-topic>span{color:var(--ws-muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ws-slack-topic h1{margin:3px 0 6px;font-size:15px;line-height:1.25}
+.ws-slack-topic p{margin:4px 0;white-space:pre-wrap}
+.ws-slack-field{display:flex;gap:14px;margin-top:5px}
+.ws-slack-field b{min-width:100px}
+.ws-slack-message{display:flex;gap:10px;min-width:0;padding:5px 0}
+.ws-slack-avatar{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:6px;background:#346787;color:#fff;font-weight:750}
+.ws-slack-message-content{min-width:0;overflow-wrap:anywhere}
+.ws-slack-message-meta{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ws-slack-message-meta strong{font-size:13px}
+.ws-slack-message-meta time{color:var(--ws-muted);font-size:10px}
+.ws-slack-message p{margin:2px 0 0;white-space:pre-wrap}
+.ws-slack-composer{margin:0 24px 18px;padding:9px 11px;border:1px solid #a4a9b0;border-radius:8px;flex:none}
+.ws-slack-composer-entry{min-height:27px;color:var(--ws-muted)}
+.ws-slack-composer-tools{display:flex;justify-content:space-between;color:var(--ws-muted);font-size:15px}
+.desktop-layout.theme-dark .ws-slack{--ws-bg:#1d1c1f;--ws-text:#f0edf0;--ws-muted:#bec7d0;--ws-line:#45414a;--ws-topic:#28262b;--ws-purple:#301634;--ws-sidebar:#2a192e;--ws-sidebar-text:#f0e6f0}
+.desktop-layout.theme-dark .ws-slack-search>div{background:#59405d}
+.desktop-layout.theme-dark .ws-slack-header-icon{background:#49314e;color:#f6def6}
+.desktop-layout.theme-dark .ws-slack-sidebar-selected{background:#704d77}
+.desktop-layout.theme-dark .ws-slack-composer{border-color:#78717c}
+@media(max-width:1320px){.ws-slack-body{grid-template-columns:62px 230px minmax(0,1fr)}.ws-slack-thread{padding:10px 18px}.ws-slack-conversation-header{padding:7px 18px}.ws-slack-composer{margin:0 18px 12px}}
+@media(max-height:850px){.ws-slack-search{height:36px}.ws-slack-conversation-header{min-height:52px}.ws-slack-thread{gap:1px;padding-top:8px;padding-bottom:8px}.ws-slack-topic{padding:8px 11px;margin-bottom:4px}.ws-slack-topic h1{margin:2px 0 3px}.ws-slack-topic p{margin:2px 0}.ws-slack-field{margin-top:2px}.ws-slack-message{padding:3px 0}.ws-slack-composer{margin-bottom:10px;padding:7px 9px}}

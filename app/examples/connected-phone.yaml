@@ -1,0 +1,14 @@
+request_version: 2
+category: messaging
+platform: imessage
+prompt: Create two connected conversations arranging a reading room visit, using invented participants and details.
+quantity: 2
+package_connected: true
+message_count: {minimum: 8, maximum: 8}
+participants: {minimum: 2, maximum: 2}
+output_formats: [png]
+visual_parameters:
+  surface: mobile
+  device_profile: iphone_island
+  theme: light
+  profile_pictures: false

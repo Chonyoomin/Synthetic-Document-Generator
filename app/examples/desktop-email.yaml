@@ -1,0 +1,10 @@
+request_version: 1
+category: email
+platform: hotmail
+prompt: Invent a concise reading-room invitation email with a clear subject, sender, recipients and meeting details.
+output_formats: [png]
+visual_parameters:
+  surface: desktop_web
+  width: 1280
+  height: 800
+  theme: light

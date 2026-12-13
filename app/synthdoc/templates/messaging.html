@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.get('chat_title', content.title) }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="messaging-layout theme-{{ theme }} platform-{{ platform if platform in ['imessage', 'whatsapp', 'telegram', 'messenger', 'discord'] else 'generic' }}">
+<div class="chat-shell">
+<div class="system-status"><b>{{ phone_clock if time_context else "9:41" }}</b><span class="system-signals" role="img" aria-label="Cellular signal, Wi-Fi, battery"><svg class="status-cellular" data-status-icon="cellular" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect x="1" y="10" width="3" height="4" rx=".7" fill="currentColor"/><rect x="6" y="7" width="3" height="7" rx=".7" fill="currentColor"/><rect x="11" y="4" width="3" height="10" rx=".7" fill="currentColor"/><rect x="16" y="1" width="3" height="13" rx=".7" fill="currentColor"/></svg><svg class="status-wifi" data-status-icon="wifi" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1.5 4.5a11 11 0 0 1 15 0M4.5 7.5a6.5 6.5 0 0 1 9 0M7.5 10.5a2 2 0 0 1 3 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="13" r="1" fill="currentColor"/></svg><svg class="status-battery" data-status-icon="battery" viewBox="0 0 27 14" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="22" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="17.5" height="8" rx="1" fill="currentColor"/><rect x="24" y="4" width="2.5" height="6" rx="1" fill="currentColor"/></svg></span></div>
+<header class="chat-header">
+  <span class="chat-back">‹</span>
+  <div class="chat-avatar">{{ content.get('chat_title', content.title)[:1] | upper }}</div>
+  <div class="chat-identity"><strong>{{ content.get('chat_title', content.title) }}</strong>{% if platform == 'telegram' %}<small>last seen recently</small>{% elif platform == 'whatsapp' %}<small>online</small>{% elif platform == 'discord' %}<small>Direct Message</small>{% endif %}</div>
+  <div class="chat-actions"><span class="chat-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg></span><span class="chat-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 10 6.2 8.2 9c1.1 2.3 3 4.2 5.3 5.3l2.8-1.8 3.4 3.4-2.2 3.7c-.5.8-1.4 1.2-2.3 1-6.4-.9-11.4-5.9-12.3-12.3-.2-.9.2-1.8 1-2.3z"/></svg></span><span class="chat-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></span></div>
+</header>
+<main class="chat-thread">
+{% if platform != 'discord' %}<div class="chat-date">{{ format_time(content.get('messages', [])[-1].get('timestamp') or time_context.captured_at, 'date') if time_context and content.get('messages', []) else format_time(time_context.captured_at, 'date') if time_context else 'Today' }}</div>{% endif %}
+{% for message in content.get('messages', []) %}
+{% set outgoing = (message.get('sender') == content.get('identity', {}).get('name') or message.get('sender') == content.get('identity', {}).get('identity_id')) if content.get('identity') else loop.index is even %}
+{% set timestamp = message.get('timestamp', '') %}
+{% set display_time = format_time(timestamp, 'clock') if time_context and timestamp else (timestamp[11:16] if 'T' in timestamp else timestamp) %}
+{% if platform == 'discord' %}
+<article class="discord-message"><div class="discord-avatar">{{ message.get('sender', 'P')[:1] | upper }}</div><div class="discord-body"><div class="discord-meta"><strong>{{ message.get('sender', 'Participant') }}</strong><time title="{{ format_time(timestamp, 'datetime') if time_context and timestamp else timestamp }}">{{ display_time }}</time></div><p>{{ message.get('text', '') }}</p></div></article>
+{% else %}
+<article class="chat-line {{ 'outgoing' if outgoing else 'incoming' }}">{% if content.get('identities', []) | length > 2 %}<strong class="chat-sender">{{ message.get('sender', 'Participant') }}</strong>{% endif %}<p>{{ message.get('text', '') }}</p><time title="{{ format_time(timestamp, 'datetime') if time_context and timestamp else timestamp }}">{{ display_time }}{% if outgoing and platform in ['whatsapp', 'telegram'] %}<span class="read-ticks">✓✓</span>{% endif %}</time></article>
+{% endif %}
+{% endfor %}
+{% for paragraph in content.get('paragraphs', []) %}<article class="chat-line incoming"><p>{{ paragraph }}</p></article>{% endfor %}
+</main>
+<div class="chat-compose"><span class="compose-add">＋</span><span class="compose-field">{{ 'Message' if platform != 'discord' else 'Message ' + content.get('chat_title', content.title) }}</span><span class="compose-actions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><circle cx="12" cy="13.5" r="4"/><path d="M7 6 8.5 3h7L17 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></span></div>
+<div class="home-indicator"></div>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<footer>SYNTHETIC FICTIONAL DOCUMENT</footer>{% endif %}
+</div>
+</body>
+</html>

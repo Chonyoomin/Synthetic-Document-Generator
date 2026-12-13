@@ -1,0 +1,10 @@
+category: messaging
+platform: whatsapp
+prompt: Create a conversation about arranging an invented reading room.
+output_formats: [html]
+message_count: {minimum: 12, maximum: 12}
+target_words: 144
+visual_parameters:
+  surface: mobile
+  device_profile: android_gesture
+  theme: dark

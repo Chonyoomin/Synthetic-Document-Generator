@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="platform-youtube-comments theme-{{ theme }}">
+<div class="yt-comments-shell">
+<div class="yt-status">{{ phone_clock if time_context else '9:41' }} <span>▂▄▆ ◕ ▰</span></div>
+<header class="yt-appbar"><span class="yt-play">▶</span><strong>YouTube</strong><span class="yt-tools">⌕ &nbsp;⋮</span></header>
+<main class="yt-comments-main">
+<section class="yt-video-context"><div class="yt-video-marker">▶</div><div class="yt-video-details"><h1>{{ content.title }}</h1><div class="yt-channel">{{ presentation.context }} · {{ presentation.time }}</div>{% for paragraph in content.get('paragraphs', []) %}<p>{{ paragraph }}</p>{% endfor %}{% for field in content.get('fields', []) if not (field.get('label', '') | lower in ['context', 'community', 'channel'] and field.get('value', '') == presentation.context) %}<div class="yt-detail"><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></div>{% endfor %}</div></section>
+<section class="yt-comment-panel"><div class="yt-comment-heading"><strong>Comments <span>{{ presentation.comments }}</span></strong><div>⇅ &nbsp;Sort by: Top comments</div></div>
+{% for item in presentation.thread %}<article class="yt-comment depth-{{ item.depth if item.depth < 4 else 4 }}"><div class="yt-avatar">{{ item.sender[:1] | upper }}</div><div class="yt-comment-body"><div class="yt-comment-meta"><b>{{ item.handle }}</b><time>{{ item.time }}</time></div><p>{{ item.text }}</p><div class="yt-comment-actions"><span>👍 {{ item.likes }}</span><span>👎</span><span>Reply</span></div></div></article>{% endfor %}
+</section>
+</main>
+<nav class="yt-nav"><span>⌂</span><span>▣</span><span>⊕</span><span>▤</span><span>◯</span></nav>
+</div>
+</body>
+</html>

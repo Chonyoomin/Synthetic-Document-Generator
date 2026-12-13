@@ -1,0 +1,20 @@
+@page { size: A4; margin: 18mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { color: #1b2633; background: #fff; font: 15px/1.5 Arial, sans-serif; overflow-wrap: anywhere; }
+header { display: flex; justify-content: space-between; gap: 12px; padding: 15px 20px; border-bottom: 1px solid #d8e0e8; font-size: 13px; }
+header span { color: #697888; font-size: 10px; letter-spacing: .08em; }
+main { padding: 18px 20px; }
+h1 { font-size: 22px; line-height: 1.2; margin: 0 0 18px; }
+p { margin: 0 0 15px; }
+.message { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #eef3f7; break-inside: avoid; }
+.message p { margin: 3px 0; }
+.message time, .message > span { color: #697888; font-size: 11px; }
+.sender { font-weight: 700; }
+.field { display: flex; gap: 12px; border-bottom: 1px solid #e2e7ed; padding: 7px 0; break-inside: avoid; }
+.field b { min-width: 32%; }
+footer { padding: 12px 20px; border-top: 1px solid #d8e0e8; color: #657483; font-size: 10px; letter-spacing: .07em; }
+.report { font: 11pt/1.55 Georgia, serif; }
+.report header, .report h1, .report .field, .report footer { font-family: Arial, sans-serif; }
+.report main { padding: 18px 0; }
+.report .message { background: #f6f8fa; border-radius: 0; }

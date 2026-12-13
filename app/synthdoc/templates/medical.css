@@ -1,0 +1,18 @@
+body.medical-layout { color: #1e3441; font: 10.5pt/1.55 Arial, sans-serif; }
+.clinical-header { align-items: center; padding: 0 0 14px; border-bottom: 2px solid #187a85; }
+.clinical-header div:nth-child(2) { display: flex; flex-direction: column; flex: 1; }
+.clinical-header small { color: #667c86; }
+.clinical-header span { color: #187a85; font-size: 9pt; letter-spacing: .13em; }
+.clinical-mark { width: 32px; height: 32px; margin-right: 12px; color: #187a85; font-size: 25px; }
+.clinical-banner { background: #eaf5f4; color: #126770; padding: 8px 12px; font: bold 8pt Arial, sans-serif; letter-spacing: .07em; }
+.medical-layout main { padding: 20px 0; }
+.clinical-kicker { color: #187a85; font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; }
+.medical-layout h1 { color: #1e3441; margin: 4px 0 20px; }
+.medical-layout h2 { font: bold 11pt Arial, sans-serif; color: #187a85; border-bottom: 1px solid #a9c8cb; padding-bottom: 5px; }
+.clinical-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+.clinical-grid div { display: flex; flex-direction: column; padding: 6px 0; }
+.clinical-grid b { color: #647782; font-size: 8pt; text-transform: uppercase; }
+.clinical-grid span { margin-top: 2px; }
+.clinical-notes, .clinical-entry { margin-top: 18px; break-inside: avoid; }
+.clinical-entry time { float: right; color: #647782; }
+.medical-layout footer { border-top: 1px solid #a9c8cb; padding: 10px 0; }

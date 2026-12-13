@@ -1,0 +1,39 @@
+config_version: 1
+data_dir: data
+accepted_dir: data/accepted
+output_dir: output
+native_library_dir: .runtime/pdf/lib
+content_policy: ""
+visible_synthetic_marker: false
+models:
+  economy:
+    model: openai:SET_ECONOMY_MODEL_ID
+    efforts: []
+    context_tokens: 64000
+    output_tokens: 4096
+  writer:
+    model: openai:SET_WRITING_MODEL_ID
+    efforts: [low, medium, high]
+    context_tokens: 128000
+    output_tokens: 20000
+    output_parameter: max_completion_tokens
+profiles:
+  balanced:
+    planner:
+      normal: {model: economy}
+      escalated: {model: writer, effort: low}
+    generator:
+      normal: {model: writer, effort: low}
+      escalated: {model: writer, effort: medium}
+    reviewer:
+      normal: {model: writer, effort: medium}
+      escalated: {model: writer, effort: high}
+limits:
+  token_budget: 150000
+  attempts: 3
+  call_attempts: 2
+  render_attempts: 2
+  batch_size: 10
+  max_words: 5000
+  complex_words: 1500
+  word_tolerance: 0.3

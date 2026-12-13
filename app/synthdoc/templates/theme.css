@@ -1,0 +1,12 @@
+body.theme-dark { background: #17202c; color: #e5edf5; }
+.theme-dark .chat-shell { background: #17202c; }
+.theme-dark .chat-header, .theme-dark .chat-compose { background: #243345; color: #e5edf5; border-color: #40546a; }
+.theme-dark .chat-line { background: #2a3a4d; color: #f0f4f8; box-shadow: none; }
+.theme-dark .chat-line.outgoing { background: #204f70; color: #fff; }
+.theme-dark .chat-sender, .theme-dark .chat-line time, .theme-dark .chat-identity small { color: #bed0e3; }
+.theme-dark .field, .theme-dark .line-items th, .theme-dark .line-items td { border-color: #485a6c; }
+.theme-dark h1, .theme-dark h2, .theme-dark .financial-layout h1 { color: #e5edf5; }
+.theme-dark .clinical-header, .theme-dark .medical-layout h2, .theme-dark .clinical-grid b { color: #c1d9df; }
+.theme-dark .clinical-banner, .theme-dark .policy-banner, .theme-dark .finance-banner { background: #284052; color: #d5e9f2; }
+.theme-dark .policy-summary, .theme-dark .line-items thead th, .theme-dark .message { background: #243345; color: #e5edf5; }
+.theme-dark .policy-header, .theme-dark .finance-header { background: #102437; }

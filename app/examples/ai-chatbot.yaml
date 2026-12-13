@@ -1,0 +1,10 @@
+category: messaging
+platform: ai_chatbot
+prompt: Create a conversation about organizing an invented reading room.
+assistant_persona:
+  display_name: Orin
+  voice_guidance: Patient, concise explanations that answer the user's question.
+output_formats: [png]
+visual_parameters:
+  surface: desktop_app
+  theme: light

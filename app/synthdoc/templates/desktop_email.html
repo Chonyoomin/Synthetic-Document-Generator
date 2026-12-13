@@ -1,0 +1,45 @@
+{% extends "desktop_base.html" %}
+{% block desktop_content %}
+<div class="mail-app mail-{{ platform }} mail-{{ surface }}">
+{% if platform == 'gmail' %}
+<header class="mail-service-bar gmail-bar"><span class="mail-brand">✉ <b>Gmail</b></span><span class="mail-search">⌕ &nbsp; Search mail</span><span class="mail-bar-actions">◌ &nbsp; ⚙ &nbsp; ⋮</span></header>
+{% elif platform == 'yahoo_mail' %}
+<header class="mail-service-bar yahoo-bar"><span class="mail-brand"><b>yahoo!</b> mail</span><span class="mail-search">⌕ &nbsp; Search mail</span><span class="mail-bar-actions">☷ &nbsp; ◉</span></header>
+{% elif platform == 'outlook' and surface == 'desktop_web' %}
+<header class="mail-service-bar outlook-web-bar"><span class="mail-brand">▦ &nbsp; Outlook</span><span class="mail-search">⌕ &nbsp; Search</span><span class="mail-bar-actions">◌ &nbsp; ⚙ &nbsp; ◉</span></header>
+{% elif platform == 'outlook' %}
+<header class="mail-service-bar outlook-app-bar"><span class="mail-brand">Outlook</span><span class="mail-menu">File &nbsp; Home &nbsp; Send / Receive &nbsp; View &nbsp; Help</span><span class="mail-bar-actions">⌕ &nbsp; Search</span></header>
+{% else %}
+<header class="mail-service-bar apple-bar"><span class="mail-brand">Mail</span><span class="mail-menu">▤ &nbsp; New Message &nbsp; ↩ &nbsp; ↪ &nbsp; Archive &nbsp; Delete</span><span class="mail-bar-actions">⌕ &nbsp; Search</span></header>
+{% endif %}
+<div class="mail-workspace">
+<aside class="mail-folders">
+{% if platform == 'outlook' %}<div class="mail-compose">＋ &nbsp; New mail</div>{% elif platform == 'apple_mail' %}<div class="mail-folder-title">Favorites</div>{% else %}<div class="mail-compose">＋ &nbsp; Compose</div>{% endif %}
+<div class="mail-folder mail-folder-selected"><span data-required="mailbox-label">▣ &nbsp; {{ email.mailbox }}</span><span data-required="unread-count">{{ email.unread_count }}</span></div>
+<div class="mail-folder">★ &nbsp; Starred</div>
+<div class="mail-folder">▤ &nbsp; Drafts</div>
+<div class="mail-folder">➤ &nbsp; Sent</div>
+<div class="mail-folder">▥ &nbsp; Archive</div>
+{% if platform == 'gmail' %}<div class="mail-folder">⌄ &nbsp; More</div><div class="mail-folder-title">Labels</div>{% endif %}
+{% if platform == 'yahoo_mail' %}<div class="mail-folder-title">Views</div><div class="mail-folder">▦ &nbsp; Photos</div>{% endif %}
+{% if platform == 'outlook' %}<div class="mail-folder-title">Folders</div><div class="mail-folder">▦ &nbsp; Groups</div>{% endif %}
+</aside>
+<section class="mail-list" aria-label="Message list">
+<div class="mail-list-heading"><strong data-required="mailbox-heading">{{ email.mailbox }}</strong><span>⌄ &nbsp; Filter</span></div>
+{% if platform == 'gmail' %}<div class="mail-list-tabs"><b>Primary</b><span>Social</span><span>Promotions</span></div>{% elif platform == 'yahoo_mail' %}<div class="mail-list-tabs"><b>Inbox</b><span>Unread</span></div>{% elif platform != 'apple_mail' %}<div class="mail-list-tabs"><b>Focused</b><span>Other</span></div>{% endif %}
+<article class="mail-list-row mail-list-row-selected" data-required="selected-preview"><div class="mail-row-head"><b data-required="selected-sender">{{ email.selected.sender.name }}</b><time data-required="selected-list-time">{{ email.selected.time }}</time></div><div class="mail-row-subject" data-required="selected-subject">{{ email.selected.subject }}</div><p data-required="selected-summary">{{ email.selected.summary }}</p></article>
+{% for row in email.inbox %}<article class="mail-list-row{% if row.unread %} mail-list-row-unread{% endif %}" data-required="inbox-row-{{ loop.index }}"{% if activity_plan %} data-activity-kind="inbox_rows" data-activity-id="inbox-{{ loop.index }}"{% endif %}><div class="mail-row-head"><b{% if activity_plan %} data-required="inbox-sender-{{ loop.index }}"{% endif %}>{% if row.unread %}<span class="mail-unread-dot" aria-hidden="true">●</span>{% endif %}{{ row.sender.name }}</b><time{% if activity_plan %} data-required="inbox-time-{{ loop.index }}"{% endif %}>{{ row.time }}</time></div><div class="mail-row-subject"{% if activity_plan %} data-required="inbox-subject-{{ loop.index }}"{% endif %}>{{ row.subject }}</div><p{% if activity_plan %} data-required="inbox-summary-{{ loop.index }}"{% endif %}>{{ row.summary }}</p></article>{% endfor %}
+</section>
+<main class="mail-reader" aria-label="Open message">
+<div class="mail-reader-toolbar"><span>↩ &nbsp; ↪ &nbsp; ▣ &nbsp; ▤ &nbsp; ⋯</span><span>‹ &nbsp; ›</span></div>
+<div class="mail-reader-scroll">
+<h1 data-required="subject">{{ content.title }}</h1>
+<div class="mail-message-head"><span class="mail-avatar">{{ email.sender.name[:1] | upper }}</span><div class="mail-sender"><strong data-required="sender-name">{{ email.sender.name }}</strong><span data-required="sender-address">&lt;{{ email.sender.address }}&gt;</span><div class="mail-recipients">To: {% for person in email.to %}<span data-required="to-{{ loop.index }}">{{ person.name }} &lt;{{ person.address }}&gt;</span>{% if not loop.last %}, {% endif %}{% endfor %}</div>{% if email.cc %}<div class="mail-recipients">Cc: {% for person in email.cc %}<span data-required="cc-{{ loop.index }}">{{ person.name }} &lt;{{ person.address }}&gt;</span>{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}</div><time data-required="sent-at">{{ email.time }}</time></div>
+<div class="mail-body">{% for paragraph in content.get('paragraphs', []) %}<p data-required="paragraph-{{ loop.index }}">{{ paragraph }}</p>{% endfor %}{% for field in content.get('fields', []) %}<div class="mail-body-field" data-required="field-{{ loop.index }}"><b>{{ field.label }}</b><span>{{ field.value }}</span></div>{% endfor %}</div>
+{% if email.messages %}<section class="mail-thread"><div class="mail-thread-label">Conversation</div>{% for message in email.messages %}<article class="mail-thread-message" data-required="message-{{ loop.index }}"><div><strong data-required="message-sender-{{ loop.index }}">{{ message.sender }}</strong><time data-required="message-time-{{ loop.index }}">{{ message.time if (presentation_policy_version | default(1)) == 2 else message.timestamp }}</time></div><p data-required="message-text-{{ loop.index }}">{{ message.text }}</p></article>{% endfor %}</section>{% endif %}
+<div class="mail-reply-actions"><span>↩ &nbsp; Reply</span><span>↪ &nbsp; Forward</span></div>
+</div>
+</main>
+</div>
+</div>
+{% endblock %}

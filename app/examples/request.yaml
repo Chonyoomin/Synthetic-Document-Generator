@@ -1,0 +1,13 @@
+request_version: 1
+prompt: Create a fictional narrative for external model training.
+topic: An adult character discussing substance misuse with a friend
+layout: narrative
+tone: realistic
+language: en
+target_words: 800
+quantity: 1
+variation: Vary the setting and narrative voice across documents.
+faker:
+  locale: en_US
+  seed: 42
+routing_profile: balanced

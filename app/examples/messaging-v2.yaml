@@ -1,0 +1,18 @@
+request_version: 1
+category: messaging
+platform: discord
+artifact_type: discord
+output_formats: [png]
+prompt: Generate a fictional discussion among three people about a community event.
+scenario: Friends coordinate plans for a fictional community event.
+quantity: 2
+target_words: 120
+participants: {minimum: 3, maximum: 3}
+message_count: {minimum: 5, maximum: 12}
+visual_parameters:
+  theme: dark
+  width: 390
+  height: 844
+  profile_pictures: false
+synthetic_only: true
+severity: standard

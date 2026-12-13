@@ -1,0 +1,38 @@
+body.platform-youtube-comments { color: #181818; background: #fff; font: 13px/1.35 Arial, sans-serif; }
+.yt-comments-shell { min-height: 100vh; display: flex; flex-direction: column; background: #fff; }
+.yt-status { height: 23px; padding: 3px 15px 0; font-size: 11px; font-weight: 700; }
+.yt-status span { float: right; }
+.yt-appbar { height: 47px; display: flex; align-items: center; gap: 7px; padding: 0 15px; border-bottom: 1px solid #e8e8e8; }
+.yt-play { display: grid; place-items: center; width: 24px; height: 17px; border-radius: 5px; background: #f00; color: white; font-size: 10px; }
+.yt-appbar strong { flex: 1; font-size: 21px; letter-spacing: -.05em; }
+.yt-tools { font-size: 20px; color: #555; }
+.yt-comments-main { flex: 1; padding: 0; }
+.yt-video-context { display: flex; gap: 10px; padding: 13px 14px; border-bottom: 7px solid #f2f2f2; }
+.yt-video-marker { display: grid; place-items: center; flex: none; width: 74px; height: 74px; border-radius: 5px; color: #fff; background: #394c60; }
+.yt-video-details { min-width: 0; flex: 1; }
+.platform-youtube-comments h1 { color: inherit; font-size: 15px; line-height: 1.3; margin: 0 0 4px; }
+.yt-channel { color: #6e6e6e; font-size: 11px; margin-bottom: 7px; }
+.yt-video-details p { margin: 0 0 6px; font-size: 12px; white-space: pre-wrap; }
+.yt-detail { display: flex; gap: 5px; margin: 3px 0; font-size: 11px; }
+.yt-detail b { color: #686868; }
+.yt-comment-panel { padding: 0 14px; }
+.yt-comment-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 13px 0 10px; border-bottom: 1px solid #ececec; font-size: 12px; }
+.yt-comment-heading span { font-weight: 400; }
+.yt-comment-heading div { color: #626262; white-space: nowrap; font-size: 11px; }
+.yt-comment { display: flex; gap: 9px; padding: 10px 0 8px; }
+.yt-comment.depth-1 { margin-left: 20px; border-left: 2px solid #e5e5e5; padding-left: 8px; }
+.yt-comment.depth-2 { margin-left: 36px; border-left: 2px solid #e5e5e5; padding-left: 8px; }
+.yt-comment.depth-3 { margin-left: 52px; border-left: 2px solid #e5e5e5; padding-left: 8px; }
+.yt-comment.depth-4 { margin-left: 68px; border-left: 2px solid #e5e5e5; padding-left: 8px; }
+.yt-avatar { display: grid; place-items: center; flex: none; width: 27px; height: 27px; border-radius: 50%; background: #b9c9d4; color: #263e53; font-weight: 700; }
+.yt-comment-body { min-width: 0; flex: 1; }
+.yt-comment-meta { display: flex; gap: 5px; flex-wrap: wrap; font-size: 11px; }
+.yt-comment-meta time { color: #737373; }
+.yt-comment-body p { margin: 5px 0 7px; white-space: pre-wrap; }
+.yt-comment-actions { display: flex; gap: 19px; color: #606060; font-size: 11px; }
+.yt-nav { display: flex; justify-content: space-around; border-top: 1px solid #e8e8e8; padding: 7px 0 10px; font-size: 22px; }
+.platform-youtube-comments.theme-dark, .theme-dark .yt-comments-shell { color: #f1f1f1; background: #0f0f0f; }
+.theme-dark .yt-appbar, .theme-dark .yt-comment-heading, .theme-dark .yt-nav { border-color: #333; }
+.theme-dark .yt-video-context { border-color: #222; }
+.theme-dark .yt-channel, .theme-dark .yt-comment-meta time, .theme-dark .yt-comment-actions { color: #aaa; }
+.theme-dark .yt-comment { border-color: #404040; }

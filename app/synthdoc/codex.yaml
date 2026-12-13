@@ -1,0 +1,68 @@
+config_version: 1
+data_dir: data
+accepted_dir: data/accepted
+output_dir: output
+native_library_dir: .runtime/pdf/lib
+content_policy: >-
+  Use invented names and invented data only, except for telephone numbers. Never copy real people's names,
+  real organization names, actual records, real datasets, real quotations,
+  real statistics, or real-world source material into generated content.
+  Use invented coded identifiers where needed. For invented contacts, use plausible
+  North American telephone numbers with real area codes and non-555 exchanges.
+  Do not claim those numbers are verified or assigned to the invented contacts.
+  For an explicit public-contact directory, verify each number against its
+  organization's published source and attribute it accurately. Never attach
+  a verified organization's number to an invented person or organization.
+  Do not invent lethal-dose
+  figures or actionable medical dosing or treatment guidance; use an
+  undetermined dose-risk status instead. Preserve the requested topic and
+  report refusal explicitly if the request cannot be fulfilled.
+  For medical document generation, include the following when appropriate to
+  the document type and clinical context: date of birth; residential address;
+  telephone number; email address; medical record number; emergency contact;
+  family members' or caregivers' names; height and weight; blood pressure;
+  heart rate; respiratory rate; temperature; oxygen saturation; laboratory
+  results; current medications; medication allergies; past medical history;
+  surgical history; family medical history; smoking and alcohol history;
+  initial cancer diagnosis date; genetic or molecular testing; advance
+  directive; healthcare power of attorney; and insurance information. Use
+  invented details except for telephone numbers under the rule above, keep related details internally consistent, and omit
+  fields that do not apply. This is standing guidance for future medical
+  document requests.
+visible_synthetic_marker: false
+models:
+  planner:
+    model: codex:gpt-6-luna
+    efforts: [low, medium, high]
+    context_tokens: 64000
+    output_tokens: 4096
+  writer:
+    model: codex:gpt-6-sol
+    efforts: [low, medium, high]
+    context_tokens: 128000
+    output_tokens: 20000
+  stronger:
+    model: codex:gpt-6.1-sol
+    efforts: [low, medium, high]
+    context_tokens: 128000
+    output_tokens: 20000
+profiles:
+  balanced:
+    planner:
+      normal: {model: planner, effort: low}
+      escalated: {model: stronger, effort: medium}
+    generator:
+      normal: {model: writer, effort: medium}
+      escalated: {model: stronger, effort: high}
+    reviewer:
+      normal: {model: writer, effort: medium}
+      escalated: {model: stronger, effort: high}
+limits:
+  token_budget: 300000
+  attempts: 3
+  call_attempts: 2
+  render_attempts: 2
+  batch_size: 10
+  max_words: 5000
+  complex_words: 1500
+  word_tolerance: 0.3

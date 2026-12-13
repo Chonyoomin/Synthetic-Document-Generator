@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="report {{ category }} theme-{{ theme }}">
+<header><strong>{{ platform | replace('_', ' ') | title }}</strong></header>
+<main>
+<h1>{{ content.title }}</h1>
+{% for field in content.get('fields', []) %}<section class="field"><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></section>{% endfor %}
+{% for paragraph in content.get('paragraphs', []) %}<p>{{ paragraph }}</p>{% endfor %}
+{% for message in content.get('messages', []) %}<section class="message"><b>{{ message.get('sender', 'Participant') }}</b><span>{{ format_time(message.get('timestamp', ''), 'datetime') if time_context and message.get('timestamp', '') else message.get('timestamp', '') }}</span><p>{{ message.get('text', '') }}</p></section>{% endfor %}
+</main>
+{% if marker and (presentation_policy_version | default(1)) != 2 %}<footer>SYNTHETIC FICTIONAL DOCUMENT</footer>{% endif %}
+</body>
+</html>

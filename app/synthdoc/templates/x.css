@@ -1,0 +1,36 @@
+body.platform-x { color: #0f1419; background: #fff; font: 14px/1.38 Arial, sans-serif; }
+.x-shell { min-height: 100vh; display: flex; flex-direction: column; background: #fff; }
+.x-status { height: 23px; padding: 3px 15px 0; font-size: 11px; font-weight: 700; }
+.x-status span { float: right; }
+.x-appbar { height: 48px; display: flex; align-items: center; gap: 24px; border-bottom: 1px solid #e8edf1; padding: 0 16px; }
+.x-appbar span { font-size: 23px; }
+.x-appbar strong { flex: 1; font-size: 17px; }
+.x-main { flex: 1; padding: 0; }
+.x-post { padding: 12px 15px 0; border-bottom: 1px solid #e8edf1; }
+.x-author { display: flex; align-items: center; gap: 9px; }
+.x-avatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #b6c8db; color: #23445f; font-weight: 700; }
+.x-author div { display: flex; flex: 1; flex-direction: column; }
+.x-author small, .x-reply-meta span { color: #536471; }
+.x-author > span:last-child { font-size: 20px; color: #536471; }
+.x-body { margin-top: 12px; }
+.x-context { margin-bottom: 8px; color: #536471; font-size: 12px; }
+.platform-x h1 { font-size: 17px; line-height: 1.35; margin: 0 0 8px; color: inherit; font-weight: 500; }
+.x-body p { margin: 0 0 9px; white-space: pre-wrap; }
+.x-detail { display: flex; gap: 6px; margin: 5px 0; font-size: 12px; }
+.x-detail b { color: #536471; }
+.x-post-time { padding: 8px 0; color: #536471; font-size: 12px; border-bottom: 1px solid #e8edf1; }
+.x-engagement { display: flex; gap: 18px; padding: 10px 0; font-size: 12px; border-bottom: 1px solid #e8edf1; }
+.x-action-icons { display: flex; justify-content: space-between; padding: 9px 18px; color: #536471; font-size: 17px; }
+.x-reply { display: flex; gap: 9px; padding: 11px 15px; border-bottom: 1px solid #e8edf1; }
+.x-reply.depth-1 { margin-left: 13px; border-left: 2px solid #e3e9ed; }
+.x-reply.depth-2 { margin-left: 27px; border-left: 2px solid #e3e9ed; }
+.x-reply.depth-3 { margin-left: 41px; border-left: 2px solid #e3e9ed; }
+.x-reply.depth-4 { margin-left: 55px; border-left: 2px solid #e3e9ed; }
+.x-reply-body { min-width: 0; flex: 1; }
+.x-reply-meta { display: flex; flex-wrap: wrap; gap: 5px; }
+.x-reply p { margin: 5px 0 8px; }
+.x-reply small { color: #536471; }
+.x-nav { display: flex; justify-content: space-around; border-top: 1px solid #e8edf1; padding: 7px 0 10px; font-size: 22px; }
+.platform-x.theme-dark, .theme-dark .x-shell { color: #f3f5f7; background: #080b0e; }
+.theme-dark .x-appbar, .theme-dark .x-post, .theme-dark .x-post-time, .theme-dark .x-engagement, .theme-dark .x-reply, .theme-dark .x-nav { border-color: #2d3944; }
+.theme-dark .x-author small, .theme-dark .x-reply-meta span, .theme-dark .x-post-time { color: #95a8b7; }

@@ -1,0 +1,10 @@
+request_version: 1
+category: video_platform
+platform: livestream_chat
+prompt: Invent a short live archive discussion with four chronological chat messages and a concise stream description.
+message_count: {minimum: 4, maximum: 4}
+target_words: 100
+output_formats: [png]
+visual_parameters:
+  surface: desktop_web
+  theme: dark

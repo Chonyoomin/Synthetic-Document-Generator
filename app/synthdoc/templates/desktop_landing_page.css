@@ -1,0 +1,27 @@
+.wp-landing{--wp-bg:#f6f9fb;--wp-accent:#2a6a78}
+.wp-landing .wp-site-header{min-height:76px}
+.wp-landing .wp-site-brand strong{font-weight:800}
+.wp-landing .wp-page{display:block}
+.landing-wrap{max-width:1240px;margin:0 auto;padding:22px 30px}
+.landing-hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:center;padding:28px 35px;border-radius:20px;background:#e8f3f2}
+.landing-hero .wp-title{max-width:690px;margin:8px 0 12px;font-size:34px}
+.landing-hero .wp-body p{max-width:650px;margin:0 0 8px}
+.landing-hero .wp-meta{color:#53616d}
+.landing-button{display:inline-block;margin-top:10px;padding:8px 15px;border-radius:20px;background:#2a6a78;color:#fff;font-weight:700}
+.landing-hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;border-radius:14px;background:#cae4e4;color:#2a6674}
+.landing-hero-art span{font-size:57px;line-height:1}
+.landing-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;margin-top:20px}
+.landing-panel,.landing-updates{padding:18px 21px;border:1px solid var(--wp-line);border-radius:13px;background:var(--wp-surface)}
+.landing-panel+.landing-panel{margin-top:13px}
+.landing-panel h2,.landing-updates h2{margin:0 0 12px;font-size:18px}
+.landing-panel p{margin:5px 0 10px}
+.landing-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.landing-feature{padding:13px 15px;border-radius:9px;background:var(--wp-subtle);overflow-wrap:anywhere}
+.landing-feature b{color:var(--wp-accent)}
+.landing-feature p{margin:4px 0 0}
+.landing-updates{align-self:start}
+.desktop-layout.theme-dark .wp-landing .landing-hero{background:#243b45}
+.desktop-layout.theme-dark .wp-landing .landing-hero .wp-meta{color:var(--wp-muted)}
+.desktop-layout.theme-dark .wp-landing .landing-hero-art{background:#2d5260;color:#e7f4f6}
+.desktop-layout.theme-dark .wp-landing .landing-button{background:#4c9aab;color:#102129}
+@media(max-width:1320px){.wp-landing .wp-site-header{min-height:66px}.landing-wrap{padding:15px 22px}.landing-hero{grid-template-columns:minmax(0,1fr) 260px;gap:18px;padding:20px 25px}.landing-hero .wp-title{font-size:29px}.landing-hero-art{min-height:125px}.landing-grid{grid-template-columns:minmax(0,1fr) 285px;gap:16px;margin-top:15px}.landing-panel,.landing-updates{padding:14px 17px}}

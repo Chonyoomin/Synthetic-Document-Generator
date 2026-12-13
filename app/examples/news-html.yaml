@@ -1,0 +1,16 @@
+category: webpage
+platform: article
+prompt: Create an article about an invented neighborhood reading-room timetable.
+topic: Evening reading-room schedules
+output_formats: [html, png]
+html_options:
+  design_reference: world
+  purpose: Explain the proposed timetable and its effect on visitors.
+  content_constraints:
+    - Use invented people, publisher, locations, and reporting only.
+  visual_priorities:
+    - Clear headline, deck, byline, article column, and related stories.
+visual_parameters:
+  surface: desktop_web
+  width: 1440
+  height: 900

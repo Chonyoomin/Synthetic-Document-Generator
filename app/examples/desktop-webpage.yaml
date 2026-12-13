@@ -1,0 +1,10 @@
+request_version: 1
+category: webpage
+platform: support_page
+prompt: Invent a concise help page for an archive service with an invented site with a plausible inert display address, navigation, one instruction section and one related-help card.
+output_formats: [png]
+visual_parameters:
+  surface: desktop_web
+  width: 1280
+  height: 800
+  theme: light

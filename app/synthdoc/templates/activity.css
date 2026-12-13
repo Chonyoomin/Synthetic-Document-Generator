@@ -1,0 +1,105 @@
+.mail-app:has([data-activity-kind]) .mail-workspace{grid-template-columns:160px 350px minmax(0,1fr)}
+.mail-app:has([data-activity-kind]) .mail-list-row{padding:5px 12px}
+.mail-app:has([data-activity-kind]) .mail-row-head b{font-size:12px}
+.mail-app:has([data-activity-kind]) .mail-row-head time{font-size:11px}
+.mail-app:has([data-activity-kind]) .mail-row-subject{margin-top:2px;font-size:12px}
+.mail-app:has([data-activity-kind]) .mail-list-row p{margin-top:2px;font-size:11px;line-height:1.25}
+.ds-app:has([data-activity-kind]) .ds-content{padding:12px 20px}
+.ds-app:has([data-activity-kind]) .ds-post{padding:12px 18px}
+.ds-app:has([data-activity-kind]) .ds-post h1{margin:6px 0 9px;font-size:21px}
+.ds-app:has([data-activity-kind]) .ds-post p{margin-bottom:8px}
+.ds-app:has([data-activity-kind]) .ds-section-heading{margin:12px 0 8px}
+.ds-app:has([data-activity-kind]) .ds-comment{padding:5px 0}
+.ds-app:has([data-activity-kind]) .ds-comment-body p{margin:2px 0}
+[data-activity-kind] time,[data-activity-kind] .forum-parent,[data-activity-kind] .forum-reply-actions{font-size:11px}
+.wp-forum:has([data-activity-kind]) .forum-content{padding:12px 18px}
+.wp-forum:has([data-activity-kind]) .forum-opening{padding:12px 18px}
+.wp-forum:has([data-activity-kind]) .forum-opening .wp-meta{margin-bottom:8px}
+.wp-forum:has([data-activity-kind]) .forum-reply{padding:6px 0}
+.wp-forum:has([data-activity-kind]) .forum-reply-heading{margin:12px 0 8px}
+.mail-app:has([data-activity-kind]) .mail-unread-dot{font-size:11px}
+[data-activity-kind] .ig-comment-meta,[data-activity-kind] .yt-replying,[data-activity-kind] .live-chat-likes,[data-activity-kind].live-chat-row>div span{font-size:11px}
+.ds-livestream-chat:has([data-activity-kind]) .live-chat-row{padding:4px 0}
+.ds-livestream-chat:has([data-activity-kind]) .live-chat-row p{margin:2px 0}
+.q-app:has([data-activity-kind]) .q-layout{margin-top:10px;margin-bottom:10px}
+.q-app:has([data-activity-kind]) .q-question,.q-app:has([data-activity-kind]) .q-answer-card{padding:9px 14px}
+.q-app:has([data-activity-kind]) .q-question h1{font-size:21px;margin:6px 0}
+.q-app:has([data-activity-kind]) .q-question-actions{margin-top:8px}
+.q-app:has([data-activity-kind]) .q-answer-card{margin-bottom:6px}
+.q-app:has([data-activity-kind]) .q-answer-text{margin:6px 0}
+.q-app:has([data-activity-kind]) .q-reply{padding:5px 0}
+.yn-app:has([data-activity-kind]) .yn-layout{margin:12px auto}
+.yn-app:has([data-activity-kind]) .yn-article h1{font-size:25px;margin:6px 0 9px}
+.yn-app:has([data-activity-kind]) .yn-comment{padding:7px 0}
+.yn-app:has([data-activity-kind]) .yn-comment p{margin:4px 0}
+.q-app:has([data-activity-kind]) .q-author-detail{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px}
+.q-app:has([data-activity-kind]) .q-avatar{width:28px;height:28px}
+.q-app:has([data-activity-kind]) .q-question,.q-app:has([data-activity-kind]) .q-answer-card{padding:6px 14px}
+.q-app:has([data-activity-kind]) .q-answer-heading{padding:6px 3px}
+.q-app:has([data-activity-kind]) .q-discussion{margin:5px -14px -6px;padding:4px 14px}
+.q-app:has([data-activity-kind]) .q-reply{margin:2px 0;padding:3px 0}
+.q-app:has([data-activity-kind]) .q-reply-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+.q-app:has([data-activity-kind]) .q-reply-body>div:first-child,.q-app:has([data-activity-kind]) .q-reply-body>p{grid-column:1/-1}
+.q-app:has([data-activity-kind]) .q-parent{grid-column:1;grid-row:3}
+.q-app:has([data-activity-kind]) .q-reply-actions{grid-column:2;grid-row:3;align-items:center}
+.q-app:has([data-activity-kind]) .q-upvote{padding:2px 9px}
+.ya-app:has([data-activity-kind]) .ya-author>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 6px}
+.ya-app:has([data-activity-kind]) .ya-avatar{width:26px;height:26px}
+.ya-app:has([data-activity-kind]) .ya-answer{padding:6px 13px;margin-bottom:5px}
+.ya-app:has([data-activity-kind]) .ya-reply{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;margin-top:4px;padding:4px 8px}
+.ya-app:has([data-activity-kind]) .ya-reply>div:first-child,.ya-app:has([data-activity-kind]) .ya-reply>p{grid-column:1/-1}
+.ya-app:has([data-activity-kind]) .ya-parent{grid-column:1;grid-row:3}
+.ya-app:has([data-activity-kind]) .ya-reply>.ya-votes{grid-column:2;grid-row:3}
+.yn-app:has([data-activity-kind]) .yn-comment{padding:4px 0}
+.yn-app:has([data-activity-kind]) .yn-comment-content{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+.yn-app:has([data-activity-kind]) .yn-comment-meta,.yn-app:has([data-activity-kind]) .yn-comment-content>p{grid-column:1/-1}
+.yn-app:has([data-activity-kind]) .yn-parent{grid-column:1;grid-row:3;margin:0}
+.yn-app:has([data-activity-kind]) .yn-comment-actions{grid-column:2;grid-row:3}
+.ds-livestream-chat:has([data-activity-kind]) .ds-main{grid-template-columns:150px minmax(0,1fr) 420px}
+.ds-livestream-chat:has([data-activity-kind]) .live-chat-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:7px;align-items:baseline}
+.ds-livestream-chat:has([data-activity-kind]) .live-chat-row>div{margin:0;font-size:12px}
+.ds-livestream-chat:has([data-activity-kind]) .live-chat-row p{grid-column:1/-1;grid-row:2;font-size:13px}
+.ds-livestream-chat:has([data-activity-kind]) .live-chat-likes{grid-column:3;grid-row:1}
+.q-app:has([data-activity-kind]) .q-answer-card{margin-bottom:4px;padding-top:4px;padding-bottom:4px}
+.q-app:has([data-activity-kind]) .q-question-actions{margin-top:4px}
+.q-app:has([data-activity-kind]) .q-discussion{margin-bottom:-4px}
+.q-app:has([data-activity-kind]) .q-layout{margin-bottom:4px}
+.ya-app:has([data-activity-kind]) .ya-answers-heading{margin:6px 0 4px}
+.ya-app:has([data-activity-kind]) .ya-layout{margin-bottom:5px}
+.q-app.activity-dense .q-layout{grid-template-columns:120px minmax(0,1fr) 170px;gap:14px;margin-top:6px}
+.q-app.activity-dense .q-question{padding:5px 12px}
+.q-app.activity-dense .q-topic{padding:1px 6px}
+.q-app.activity-dense .q-question h1{font-size:20px;margin:4px 0}
+.q-app.activity-dense .q-question-body p{margin:3px 0}
+.q-app.activity-dense .q-answer-action{padding:2px 9px}
+.q-app.activity-dense .q-answer-heading{padding:4px 3px}
+.q-app.activity-dense .q-answer-card{padding:3px 12px;margin-bottom:3px}
+.q-app.activity-dense .q-author-row{position:relative;padding-left:29px;min-height:18px}
+.q-app.activity-dense .q-avatar{position:absolute;left:0;top:0;width:23px;height:23px;font-size:13px}
+.q-app.activity-dense .q-author-detail{gap:2px 9px;line-height:1.25}
+.q-app.activity-dense .q-credential{font-size:11px;margin:0}
+.q-app.activity-dense .q-answer-text{font-size:13px;line-height:1.3;margin:3px 0}
+.q-app.activity-dense .q-answer-actions{font-size:11px;line-height:1.2}
+.q-app.activity-dense .q-upvote{padding:1px 7px}
+.q-app.activity-dense .q-discussion{margin:3px -12px -3px;padding:3px 12px}
+.q-app.activity-dense .q-comments-label{margin:0;line-height:1.2}
+.q-app.activity-dense .q-reply{padding:2px 0;margin:1px 0}
+.q-app.activity-dense .q-reply-body{line-height:1.25}
+.q-app.activity-dense .q-parent{margin:0}
+.ya-app.activity-dense .ya-layout{grid-template-columns:125px minmax(0,1fr) 160px;gap:14px;margin-top:6px}
+.ya-app.activity-dense .ya-question{padding:5px 12px}
+.ya-app.activity-dense .ya-breadcrumb{margin-bottom:3px}
+.ya-app.activity-dense .ya-question h1{font-size:20px;margin:4px 0}
+.ya-app.activity-dense .ya-question p{margin:3px 0}
+.ya-app.activity-dense .ya-question-footer{margin-top:4px}
+.ya-app.activity-dense .ya-answers-heading{font-size:16px;margin:5px 0 3px}
+.ya-app.activity-dense .ya-answer{padding:3px 12px;margin-bottom:3px}
+.ya-app.activity-dense .ya-author{position:relative;padding-left:28px;min-height:18px;line-height:1.25}
+.ya-app.activity-dense .ya-avatar{position:absolute;left:0;top:0;width:23px;height:23px;font-size:13px}
+.ya-app.activity-dense .ya-answer p{font-size:13px;line-height:1.25;margin:3px 0}
+.ya-app.activity-dense .ya-best-label{font-size:12px;padding-bottom:3px}
+.ya-app.activity-dense .ya-votes{line-height:1.2}
+.ya-app.activity-dense .ya-reply{margin-top:3px;padding:3px 8px;line-height:1.25}
+.ya-app.activity-dense .ya-parent{margin:0}
+.ds-instagram:has([data-activity-kind]) .ig-comment{padding-top:7px;padding-bottom:7px}
+.ds-instagram:has([data-activity-kind]) .ig-add-comment{padding-top:9px;padding-bottom:9px}

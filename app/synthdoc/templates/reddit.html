@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head><meta charset="utf-8"><title>{{ content.title }}</title><style>{{ stylesheet | safe }}</style></head>
+<body class="platform-reddit theme-{{ theme }}">
+<div class="reddit-shell">
+<div class="reddit-status">{{ phone_clock if time_context else '9:41' }} <span>▂▄▆ ◕ ▰</span></div>
+<header class="reddit-appbar"><span class="reddit-back">‹</span><strong>reddit</strong><span class="reddit-tools">⌕ &nbsp;⋯</span></header>
+<main class="reddit-main">
+<article class="reddit-post">
+<div class="reddit-context"><span class="reddit-community">r/{{ presentation.context | replace('r/', '') }}</span><span>· {{ presentation.time }}</span></div>
+<div class="reddit-author">u/{{ presentation.handle | replace('@', '') }}</div>
+<h1>{{ content.title }}</h1>
+{% for paragraph in content.get('paragraphs', []) %}<p class="reddit-body">{{ paragraph }}</p>{% endfor %}
+{% for field in content.get('fields', []) if not (field.get('label', '') | lower in ['context', 'community', 'channel'] and field.get('value', '') == presentation.context) %}<div class="reddit-detail"><b>{{ field.get('label', '') }}</b><span>{{ field.get('value', '') }}</span></div>{% endfor %}
+<div class="reddit-actions"><span>▲ {{ presentation.likes }} ▼</span><span>▤ {{ presentation.comments }}</span><span>↗ {{ presentation.shares }}</span></div>
+</article>
+<section class="reddit-comments"><div class="reddit-section-title">Comments <span>Sort: Best⌄</span></div>
+{% for item in presentation.thread %}<article class="reddit-comment depth-{{ item.depth if item.depth < 4 else 4 }}"><div class="reddit-comment-head"><span class="reddit-avatar">{{ item.sender[:1] | upper }}</span><b>u/{{ item.handle | replace('@', '') }}</b><time>· {{ item.time }}</time></div><p>{{ item.text }}</p><div class="reddit-comment-actions">▲ {{ item.likes }} ▼ &nbsp; Reply</div></article>{% endfor %}
+</section>
+</main>
+<nav class="reddit-nav"><span>⌂</span><span>⌕</span><span>＋</span><span>▤</span><span>◯</span></nav>
+</div>
+</body>
+</html>
