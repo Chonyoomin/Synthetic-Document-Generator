@@ -1,89 +1,80 @@
 # Synthetic Document Generator
 
-Generate fictional PDFs, mobile and desktop screenshots, and standalone HTML from a plain-language prompt or a structured YAML request. The generator uses Codex for model calls and LangGraph to coordinate generation and review. Files render locally and stay pending until a human records a decision on the exact version.
+Generate fictional PDF documents, phone and desktop screenshots, and standalone HTML from a prompt or a YAML request. Codex plans, writes, and reviews content. The generator renders files locally and waits for a human decision on the exact output.
 
-## Use cases
+## What it’s used for
 
-- Create synthetic training and evaluation data for document and multimodal models.
-- Test document parsing, OCR, or screenshot analysis with invented records, reports, and conversations.
-- Prototype chat, email, forum, social, and web content as screenshots or HTML pages.
+- Create training and evaluation examples for document and multimodal models.
+- Test OCR, document parsing, and screenshot analysis with invented content.
+- Prototype reports, conversations, and web pages using repeatable request files.
 
 ## How to use it
 
-Use macOS or Linux, including WSL on Windows. Install Python 3.11+ and the Codex CLI in that environment, then sign in with `codex login`. Run these commands from the repository root.
+### Install
+
+Use macOS or Linux (WSL on Windows) with Python 3.11+ and the Codex CLI. From the repository root, sign in and install the generator and browser.
 
 ```sh
+codex login
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 python -m playwright install chromium
 ```
 
-Chromium is used for browser rendering. PDF rendering may also require native WeasyPrint libraries. See the [configuration guide](app/CONFIGURATION.md) for model and path settings.
+Chromium renders screenshots and HTML. PDF rendering may require native WeasyPrint libraries. See the [configuration guide](app/CONFIGURATION.md).
 
-### Generate
+### Generate a draft
 
 ```sh
-synthdoc generate --prompt "Write a short PDF report about an invented reading room."
+synthdoc generate --prompt "Create a PDF report about an invented reading room."
 synthdoc generate --request app/examples/ai-chatbot.yaml
 synthdoc generate --request app/examples/html-desktop.yaml
 ```
 
-The examples generate a PDF report, a desktop chat screenshot, and a forum discussion as HTML and PNG, respectively. See the [example requests](app/examples/) for more formats or the [local MCP guide](docs/LOCAL_MCP_SERVER.md) to use the generator from an MCP client.
+The YAML examples produce a desktop chat screenshot and a forum discussion exported as HTML and PNG. See the [request examples](app/examples/) or the [local MCP guide](docs/LOCAL_MCP_SERVER.md).
+
+If a messaging request selects more than 20 messages, review the proposed count and resume with `synthdoc confirm-count ID --fingerprint HASH` using the values returned by the CLI.
 
 ### Review and publish
 
-Open every deliverable listed in the generation result before making a decision. Use the IDs and version returned by the CLI.
+Open every file returned by the CLI. Use the returned IDs, version, or package fingerprint to approve the files you reviewed.
 
-| Output | Inspect | Accept after review |
+| Draft | Inspect | Accept |
 | --- | --- | --- |
 | PDF document | `synthdoc inspect DOCUMENT_ID --version VERSION` | `synthdoc accept DOCUMENT_ID --version VERSION` |
-| Screenshot | Open the returned image paths | `synthdoc accept-artifact JOB_ID ARTIFACT_ID` |
-| Standalone HTML and companions | `synthdoc inspect-html JOB_ID ARTIFACT_ID` | `synthdoc accept-artifact JOB_ID ARTIFACT_ID` |
+| Screenshot or record artifact | Open the returned file paths | `synthdoc accept-artifact JOB_ID ARTIFACT_ID` |
+| HTML and companion files | `synthdoc inspect-html JOB_ID ARTIFACT_ID` | `synthdoc accept-artifact JOB_ID ARTIFACT_ID` |
 | Connected package | `synthdoc package-status PACKAGE_ID` | `synthdoc accept-package PACKAGE_ID --fingerprint HASH --human-approved` |
 
-By default, accepted PDFs, HTML exports, and connected packages publish to `output/`. Independent screenshots are archived under `data/accepted/`. Use `reject` or `revise` for PDFs and `reject-artifact` or `revise-artifact` for screenshots and HTML. A revised version needs its own review.
+By default, accepted PDFs, HTML exports, and connected packages publish to `output/`. Independent screenshots are archived in `data/accepted/`. A revision needs a new decision. For a connected batch, set `package_connected: true` and request at least two outputs. See the [connected PDF example](app/examples/connected-pdf.yaml) and the [package review guide](app/CONFIGURATION.md#connected-package-review-and-publication).
 
-## Pipeline flow
+## Generation pipelines
+
+The Intent agent routes prompts. YAML requests use their explicit fields.
 
 ```mermaid
 flowchart TD
-    prompt["Plain-language prompt"] --> intent["Intent agent"] --> route{"Output route"}
-    yaml["Structured YAML"] --> validate["Validate explicit fields"] --> route
+    request["Prompt or YAML request"] --> route{"Output route"}
 
-    route -->|PDF document| pdfPlan["Planner"] --> pdfWrite["Content Generator"] --> pdfReview["Quality Reviewer"]
-    pdfReview -->|Retry| pdfWrite
-    pdfReview -->|Pass| pdfRender["Render and validate PDF"]
+    route -->|PDF document| pdfPlan["Plan document"]
+    pdfPlan --> pdfWrite["Write content"]
+    pdfWrite --> pdfReview["Review content"]
+    pdfReview --> pdfRender["Render and validate PDF"]
 
-    route -->|Screenshot or record PDF| screenPlan["Planner and local identity, persona, and turn plans"] --> screenWrite["Content Generator"]
-    screenWrite --> screenReview["Local checks and optional Quality Reviewer"]
-    screenReview -->|Retry| screenWrite
-    screenReview -->|Pass| screenRender["Prepare optional phone images, then render and validate"]
+    route -->|Screenshot or record PDF| capturePlan["Plan scenario and roles"]
+    capturePlan --> captureWrite["Write content"]
+    captureWrite --> captureReview["Check content"]
+    captureReview --> captureRender["Render and validate PNG or PDF"]
 
-    route -->|Explicit HTML| htmlBrief["Prepare HTML brief"] --> htmlBuild["HTML Builder"]
-    htmlBuild --> htmlRender["Render HTML locally"] --> htmlReview["HTML Eval and local checks"]
-    htmlReview -->|Retry| htmlBuild
-    htmlReview -->|Pass| htmlExport["Export HTML and requested companions"]
+    route -->|Standalone HTML| htmlBuild["Prepare brief and build HTML"]
+    htmlBuild --> htmlRender["Render locally"]
+    htmlRender --> htmlReview["Evaluate HTML"]
+    htmlReview --> htmlExport["Prepare exports"]
 
-    pdfRender --> pending{"Human reviews exact version"}
-    screenRender --> pending
-    htmlExport --> pending
-    pending -->|Accept| publish["Publish accepted files"]
-    pending -->|Reject| rejected["Record rejection"]
-    pending -->|Revise| revised["Generate a new pending version"]
+    pdfRender --> human["Human reviews exact draft"]
+    captureRender --> human
+    htmlExport --> human
 ```
 
-Messaging requests above 20 messages require confirmation before generation. Each route stops and records unresolved issues when it reaches its retry limit. Reusable personas have a separate preview and save step. See the [detailed generation workflow](generation_agents/workflow-graph.md).
-
-### PRD implementation flow
-
-The separate `synthetic-agents` CLI implements changes from a supplied PRD. See the [building workflow](agents/README.md) for its model setup and CLI options.
-
-```mermaid
-flowchart LR
-    prd["PRD"] --> intake["Intake"] --> coder["Coder"] --> reviewer["Reviewer"] --> documenter["Documenter saves standing"]
-    documenter -->|Fixes needed| coder
-    documenter -->|Next stage| intake
-    documenter -->|All stages passed| complete["Complete"]
-    documenter -->|Attempt limit reached| blocked["Stop and retain issues"]
-```
+Each route can retry failed checks within its attempt limit. After reviewing the draft, accept it, reject it, or request a revision. See the [detailed workflow](generation_agents/workflow-graph.md) for retries, count confirmation, and package approval.
