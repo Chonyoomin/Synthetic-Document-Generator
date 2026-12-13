@@ -8,27 +8,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ('agents', 'generation_agents', 'app', 'docs', 'samples', 'scripts', 'src/synthetic_agents', 'tests')
 TOP_LEVEL = ('AGENTS.md', '.env.example', 'mcp.json', 'plugin.json', 'pyproject.toml')
-EXCLUDED_NAMES = {'.DS_Store', '__pycache__', '.pytest_cache', '.git', '.venv', '.runtime', 'build', 'dist', 'data', 'drafts', 'memory', 'output', 'tmp'}
-EXCLUDED_SUFFIXES = {'.pyc', '.pyo', '.zip', '.sqlite', '.db'}
-GITIGNORE = '''.venv/
-.runtime/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.env
-.env.*
-!.env.example
-build/
-dist/
-data/
-drafts/
-memory/
-output/
-tmp/
-*.zip
-.DS_Store
-'''
+EXCLUDED_NAMES = {'.DS_Store', 'desktop.ini', '__pycache__', '.pytest_cache', '.git', '.venv', '.runtime', 'build', 'dist', 'data', 'drafts', 'memory', 'output', 'tmp'}
+EXCLUDED_SUFFIXES = {'.pyc', '.pyo', '.zip', '.sqlite', '.sqlite-journal', '.sqlite-shm', '.sqlite-wal', '.db'}
 
 
 def archive_info(name):
@@ -62,7 +43,7 @@ def package(output):
         readme_source = ROOT / 'README.md'
     entries = {name: content for name, content in source_files()}
     entries['README.md'] = readme_source.read_bytes()
-    entries['.gitignore'] = GITIGNORE.encode()
+    entries['.gitignore'] = (ROOT / '.gitignore').read_bytes()
     required = ('AGENTS.md', 'agents/intake.md', 'agents/coder.md', 'agents/reviewer.md',
                 'agents/documenter.md', 'generation_agents/README.md',
                 'generation_agents/generation-workflow.png', 'agents/building-workflow.png',

@@ -15,4 +15,10 @@ memory/
 output/
 tmp/
 *.zip
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
 .DS_Store
+Thumbs.db
+desktop.ini

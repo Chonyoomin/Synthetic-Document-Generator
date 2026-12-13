@@ -20,15 +20,14 @@ def test_html_operator_examples_preserve_formats_and_phone_contract():
             assert all(value in spec.supported_formats for value in formats)
 
 
-def test_html_readme_commands_parse_without_generation_or_approval():
-    section=Path('README.md').read_text().split('## Standalone HTML exports\n',1)[1].split('\n## ',1)[0]
-    commands=re.findall(r'^(?:PLAYWRIGHT_BROWSERS_PATH=\S+ )?\.venv/bin/synthdoc (.+)$',section,re.M)
-    assert len(commands)==9
-    for command in commands:
-        args=parser().parse_args(shlex.split(command))
-        assert args.command in {'generate','accept-artifact','reject-artifact','revise-artifact','package-status','accept-package'}
-        if args.command=='generate' and args.request:assert args.request.is_file()
-        if args.command=='accept-package':assert args.human_approved and args.fingerprint=='HASH'
+def test_html_operator_commands_parse_without_generation_or_approval():
+    section = Path('app/CONFIGURATION.md').read_text(encoding='utf-8').split('## Standalone HTML export\n', 1)[1].split('\n## ', 1)[0]
+    commands = re.findall(r'^(?:PLAYWRIGHT_BROWSERS_PATH=\S+ )?\.venv/bin/synthdoc (.+)$', section, re.M)
+    parsed = [parser().parse_args(shlex.split(command)) for command in commands]
+    assert [args.command for args in parsed] == [
+        'orchestrate', 'generate', 'inspect-html', 'accept-artifact', 'reject-artifact', 'revise-artifact', 'resume-html',
+    ]
+    assert parsed[1].request.is_file()
 
 
 def test_operator_guidance_keeps_html_review_and_storage_scope_explicit():

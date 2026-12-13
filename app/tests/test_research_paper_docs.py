@@ -26,14 +26,11 @@ def test_operator_request_and_content_examples_match_typed_contract(tmp_path):
     assert select_template(automatic,paper_plan('dashboard'),settings.layouts,automatic.model_fields_set)['selected_layout']=='research_paper'
 
 
-def test_readme_paper_review_commands_parse_without_execution():
+def test_readme_pdf_review_commands_parse_without_execution():
     import shlex
     from synthdoc.__main__ import parser
-    section=Path('README.md').read_text().split('## Research paper PDFs\n',1)[1].split('\n## ',1)[0]
-    commands=re.findall(r'^\.venv/bin/synthdoc (.+)$',section,re.M)
-    assert len(commands)==3
-    for command in commands:
-        parsed=parser().parse_args(shlex.split(command.replace('VERSION','1')))
-        assert parsed.command in {'generate','inspect','revise'}
-        if parsed.command!='generate':
-            assert parsed.document_id=='DOCUMENT_ID' and parsed.version==1
+    section = Path('README.md').read_text(encoding='utf-8').split('### Review and publish\n', 1)[1].split('\n## ', 1)[0]
+    commands = re.findall(r'`synthdoc ((?:inspect|accept) [^`]+)`', section)
+    parsed = [parser().parse_args(shlex.split(command.replace('VERSION', '1'))) for command in commands]
+    assert [args.command for args in parsed] == ['inspect', 'accept']
+    assert all(args.document_id == 'DOCUMENT_ID' and args.version == 1 for args in parsed)
