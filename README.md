@@ -51,28 +51,39 @@ By default, accepted PDFs, HTML exports, and connected packages publish to `outp
 
 ## Generation pipelines
 
-The Intent agent routes prompts. YAML requests use their explicit fields.
+Double-bordered boxes show model agents. Rounded boxes show human review and decisions.
 
 ```mermaid
 flowchart TD
-    request["Prompt or YAML request"] --> route{"Output route"}
+    prompt["Plain-language prompt"] --> intent[["Intent"]]
+    yaml["YAML request"] --> validate["Validate explicit fields"]
+    intent -->|Generate a draft| route{"Output route"}
+    validate --> route
+    intent -->|Create reusable personas| persona[["Persona Creator"]]
+    persona --> save(["Human previews and chooses whether to save"])
 
-    route -->|PDF document| pdfPlan["Plan document"]
-    pdfPlan --> pdfWrite["Write content"]
-    pdfWrite --> pdfReview["Review content"]
-    pdfReview --> pdfRender["Render and validate PDF"]
+    route -->|PDF document| pdfPlan[["Planner"]]
+    pdfPlan --> pdfWrite[["Content Generator"]]
+    pdfWrite --> pdfReview[["Quality Reviewer"]]
+    pdfReview -. Retry .-> pdfWrite
+    pdfReview -->|Pass| pdfRender["Render and validate PDF"]
 
-    route -->|Screenshot or record PDF| capturePlan["Plan scenario and roles"]
-    capturePlan --> captureWrite["Write content"]
-    captureWrite --> captureReview["Check content"]
-    captureReview --> captureRender["Render and validate PNG or PDF"]
+    route -->|Screenshot or record PDF| capturePlan[["Planner"]]
+    capturePlan --> captureRoles["Assign identities, personas, and turns locally"]
+    captureRoles --> captureWrite[["Content Generator"]]
+    captureWrite --> captureChecks["Run local content checks"]
+    captureChecks --> captureReview[["Quality Reviewer"]]
+    captureReview -. Retry .-> captureWrite
+    captureReview -->|Pass| captureRender["Render and validate PNG or PDF"]
 
-    route -->|Standalone HTML| htmlBuild["Prepare brief and build HTML"]
-    htmlBuild --> htmlRender["Render locally"]
-    htmlRender --> htmlReview["Evaluate HTML"]
-    htmlReview --> htmlExport["Prepare exports"]
+    route -->|Standalone HTML| htmlBrief["Prepare HTML brief"]
+    htmlBrief --> htmlBuild[["HTML Builder"]]
+    htmlBuild --> htmlRender["Render and inspect HTML locally"]
+    htmlRender --> htmlReview[["HTML Eval"]]
+    htmlReview -. Retry .-> htmlBuild
+    htmlReview -->|Pass| htmlExport["Prepare HTML and companion files"]
 
-    pdfRender --> human["Human reviews exact draft"]
+    pdfRender --> human(["Human reviews exact draft"])
     captureRender --> human
     htmlExport --> human
 ```
